@@ -26,9 +26,9 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "Home-in — AI-Powered Rental Discovery",
+  title: "GoDeels — Property Discovery & Real Estate Marketplace",
   description:
-    "Find the right rental faster, safer, and smarter. Home-in uses AI to match you with homes, score affordability, and surface neighborhood insights.",
+    "Discover properties to buy, rent and invest in across Vasai, Virar, Nalasopara, Naigaon and nearby Mumbai suburbs with GoDeels.",
 };
 
 export default function RootLayout({
