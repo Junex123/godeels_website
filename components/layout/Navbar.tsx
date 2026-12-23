@@ -30,8 +30,8 @@ function LanguageToggle({ className = "" }: { className?: string }) {
         onClick={() => setLanguage("fr")}
         className={`rounded-full px-2.5 py-1 transition ${
           language === "fr"
-            ? "bg-white/10 text-white"
-            : "text-slate-400 hover:text-white"
+            ? "bg-[#254633] text-white"
+            : "text-[#758176] hover:text-[#254633]"
         }`}
       >
         FR
@@ -102,7 +102,7 @@ export default function Navbar() {
 
           {isLoggedIn ? (
             <>
-              <span className="text-slate-400">
+              <span className="text-[#758176]">
                 {t("nav.greeting", { name: user?.name ?? "" })}
               </span>
               <button
@@ -138,7 +138,7 @@ export default function Navbar() {
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((prev) => !prev)}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white backdrop-blur-xl"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#dfe6dc] bg-white text-[#254633]"
           >
             <span className="relative block h-4 w-5">
               <span
@@ -182,7 +182,7 @@ export default function Navbar() {
             </Link>
           ))}
 
-          <div className="mt-2 border-t border-white/10 pt-3">
+          <div className="mt-2 border-t border-[#e5e9e1] pt-3">
             {isLoggedIn ? (
               <div className="flex items-center justify-between px-3">
                 <span className="text-slate-400">
