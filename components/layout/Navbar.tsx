@@ -12,7 +12,7 @@ function LanguageToggle({ className = "" }: { className?: string }) {
 
   return (
     <div
-      className={`flex items-center rounded-full border border-white/10 bg-white/5 p-0.5 text-xs font-medium backdrop-blur-xl ${className}`}
+      className={`flex items-center rounded-full border border-[#e2e8de] bg-white p-0.5 text-xs font-medium ${className}`}
       role="group"
       aria-label="Language"
     >
@@ -20,8 +20,8 @@ function LanguageToggle({ className = "" }: { className?: string }) {
         onClick={() => setLanguage("en")}
         className={`rounded-full px-2.5 py-1 transition ${
           language === "en"
-            ? "bg-white/10 text-white"
-            : "text-slate-400 hover:text-white"
+            ? "bg-[#254633] text-white"
+            : "text-[#758176] hover:text-[#254633]"
         }`}
       >
         EN
@@ -65,7 +65,7 @@ export default function Navbar() {
   }
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-white/10 bg-black/40 backdrop-blur-2xl">
+    <nav className="sticky top-0 z-50 border-b border-[#e5e9e1] bg-[#fffdf8]/95 backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
         <Link
           href="/"
@@ -75,10 +75,10 @@ export default function Navbar() {
           <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 to-cyan-400 text-white shadow-[0_0_20px_-4px_rgba(139,92,246,0.8)]">
             <HomeInMark className="h-5 w-5" />
           </span>
-          <span className="text-gradient">Home-in</span>
+          <span className="font-serif text-[#254633]">GoDeels</span>
         </Link>
 
-        <div className="hidden items-center gap-1 text-sm text-slate-300 lg:flex">
+        <div className="hidden items-center gap-1 text-sm text-[#536255] lg:flex">
           {LINKS.map((link) => {
             const active = pathname === link.href;
             return (
@@ -87,8 +87,8 @@ export default function Navbar() {
                 href={link.href}
                 className={`rounded-full px-3 py-2 transition ${
                   active
-                    ? "bg-white/10 text-white"
-                    : "hover:bg-white/5 hover:text-white"
+                    ? "bg-[#edf3e9] text-[#254633]"
+                    : "hover:bg-[#f2f5ef] hover:text-[#254633]"
                 }`}
               >
                 {link.label}
@@ -107,7 +107,7 @@ export default function Navbar() {
               </span>
               <button
                 onClick={handleLogout}
-                className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-slate-200 backdrop-blur-xl transition hover:border-pink-400/30 hover:text-white"
+                className="rounded-full border border-[#dfe6dc] bg-white px-4 py-2 text-[#526252] transition hover:border-[#9fb294] hover:text-[#254633]"
               >
                 {t("nav.logout")}
               </button>
@@ -116,13 +116,13 @@ export default function Navbar() {
             <>
               <Link
                 href="/signin"
-                className="rounded-full px-3 py-2 text-slate-300 transition hover:text-white"
+                className="rounded-full px-3 py-2 text-[#667466] transition hover:text-[#254633]"
               >
                 {t("nav.signIn")}
               </Link>
               <Link
                 href="/signup"
-                className="btn-gradient rounded-full px-4 py-2 font-medium text-white transition hover:scale-[1.03]"
+                className="btn-gradient rounded-full bg-[#254633] px-4 py-2 font-medium text-white transition hover:bg-[#365b42]"
               >
                 {t("nav.signUp")}
               </Link>
@@ -162,11 +162,11 @@ export default function Navbar() {
       </div>
 
       <div
-        className={`overflow-hidden border-t border-white/10 bg-black/60 backdrop-blur-2xl transition-[max-height] duration-300 ease-in-out lg:hidden ${
+        className={`overflow-hidden border-t border-[#e5e9e1] bg-[#fffdf8] backdrop-blur-2xl transition-[max-height] duration-300 ease-in-out lg:hidden ${
           menuOpen ? "max-h-[28rem]" : "max-h-0 border-t-0"
         }`}
       >
-        <div className="flex flex-col gap-1 px-6 py-4 text-sm text-slate-300">
+        <div className="flex flex-col gap-1 px-6 py-4 text-sm text-[#536255]">
           {LINKS.map((link) => (
             <Link
               key={link.href}
@@ -174,8 +174,8 @@ export default function Navbar() {
               onClick={() => setMenuOpen(false)}
               className={`rounded-xl px-3 py-3 transition ${
                 pathname === link.href
-                  ? "bg-white/10 text-white"
-                  : "hover:bg-white/5 hover:text-white"
+                  ? "bg-[#edf3e9] text-[#254633]"
+                  : "hover:bg-[#f2f5ef] hover:text-[#254633]"
               }`}
             >
               {link.label}
@@ -190,7 +190,7 @@ export default function Navbar() {
                 </span>
                 <button
                   onClick={handleLogout}
-                  className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-slate-200 backdrop-blur-xl"
+                  className="rounded-full border border-[#dfe6dc] bg-white px-4 py-2 text-[#526252]"
                 >
                   {t("nav.logout")}
                 </button>
@@ -200,14 +200,14 @@ export default function Navbar() {
                 <Link
                   href="/signin"
                   onClick={() => setMenuOpen(false)}
-                  className="flex-1 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-center text-slate-200 backdrop-blur-xl"
+                  className="flex-1 rounded-full border border-[#dfe6dc] bg-white px-4 py-2 text-center text-[#526252]"
                 >
                   {t("nav.signIn")}
                 </Link>
                 <Link
                   href="/signup"
                   onClick={() => setMenuOpen(false)}
-                  className="btn-gradient flex-1 rounded-full px-4 py-2 text-center font-medium text-white"
+                  className="btn-gradient flex-1 rounded-full bg-[#254633] px-4 py-2 text-center font-medium text-white"
                 >
                   {t("nav.signUp")}
                 </Link>
