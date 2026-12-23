@@ -264,14 +264,17 @@ const french: Record<string, string> = {
   "Above ₹1 crore": "Plus de 1 crore ₹",
 };
 
-export function translateUiText(value: string, language: Language): string {
-  if (language !== "fr") return value;
-  const leading = value.match(/^\s*/)?.[0] ?? "";
-  const trailing = value.match(/\s*$/)?.[0] ?? "";
-  const key = value.trim();
-  return french[key] ? leading + french[key] + trailing : value;
-}
+const englishByFrench = Object.fromEntries(
+  Object.entries(french).map(([english, translated]) => [translated, english])
+);
 
+export function translateUiText(value: string, language: Language): string {
+  const leading = value.match(/^\\s*/)?.[0] ?? "";
+  const trailing = value.match(/\\s*$/)?.[0] ?? "";
+  const key = value.trim();
+  const translated = language === "fr" ? french[key] : englishByFrench[key];
+  return translated ? leading + translated + trailing : value;
+}
 export function translateUiAttribute(value: unknown, language: Language): unknown {
   return typeof value === "string" ? translateUiText(value, language) : value;
 }
