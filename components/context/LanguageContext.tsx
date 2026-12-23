@@ -10,6 +10,9 @@ import {
   useState,
 } from "react";
 import { Language, TranslationKey, translations } from "@/lib/i18n/translations";
+import { cloneElement, isValidElement } from "react";
+import type { ReactNode } from "react";
+import { translateUiAttribute, translateUiText } from "@/lib/i18n/ui-copy";
 
 type LanguageContextType = {
   language: Language;
@@ -71,9 +74,40 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <LanguageContext.Provider value={value}>
-      {children}
+      <LocalizedTree>{children}</LocalizedTree>
     </LanguageContext.Provider>
   );
+}
+
+
+/**
+ * Applies exact-match translations to rendered interface copy throughout the
+ * app. This catches labels in pages, tabs, cards, dialogs and shared widgets
+ * without translating user-entered property titles or descriptions.
+ */
+function LocalizedTree({ children }: { children: ReactNode }) {
+  const { language } = useLanguage();
+
+  const translateNode = (node: ReactNode): ReactNode => {
+    if (typeof node === "string") return translateUiText(node, language);
+    if (Array.isArray(node)) return node.map((child) => translateNode(child));
+    if (!isValidElement(node)) return node;
+
+    const props = node.props as Record<string, unknown>;
+    const nextProps = { ...props };
+    for (const key of ["placeholder", "title", "aria-label", "alt"]) {
+      if (key in nextProps) {
+        nextProps[key] = translateUiAttribute(nextProps[key], language);
+      }
+    }
+
+    if (props.children !== undefined) {
+      return cloneElement(node, nextProps, translateNode(props.children as ReactNode));
+    }
+    return cloneElement(node, nextProps);
+  };
+
+  return <>{translateNode(children)}</>;
 }
 
 export function useLanguage() {
