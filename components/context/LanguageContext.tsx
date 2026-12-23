@@ -102,9 +102,9 @@ function LocalizedTree({ children }: { children: ReactNode }) {
     }
 
     if (props.children !== undefined) {
-      return cloneElement(node, nextProps, translateNode(props.children as ReactNode));
+      return cloneElement(node as React.ReactElement<Record<string, unknown>>, nextProps as Partial<Record<string, unknown>>, translateNode(props.children as ReactNode));
     }
-    return cloneElement(node, nextProps);
+    return cloneElement(node as React.ReactElement<Record<string, unknown>>, nextProps as Partial<Record<string, unknown>>);
   };
 
   return <>{translateNode(children)}</>;
