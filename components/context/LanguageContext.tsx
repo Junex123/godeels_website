@@ -10,8 +10,6 @@ import {
   useState,
 } from "react";
 import { Language, TranslationKey, translations } from "@/lib/i18n/translations";
-import { cloneElement, isValidElement } from "react";
-import type { ReactNode } from "react";
 import { translateUiAttribute, translateUiText } from "@/lib/i18n/ui-copy";
 
 type LanguageContextType = {
@@ -74,40 +72,78 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <LanguageContext.Provider value={value}>
-      <LocalizedTree>{children}</LocalizedTree>
+      <>{children}<LocalizedDom /></>
     </LanguageContext.Provider>
   );
 }
 
 
 /**
- * Applies exact-match translations to rendered interface copy throughout the
- * app. This catches labels in pages, tabs, cards, dialogs and shared widgets
- * without translating user-entered property titles or descriptions.
+ * Localizes rendered DOM copy across every route, including text produced
+ * inside page components, tabs, dialogs and shared widgets.
  */
-function LocalizedTree({ children }: { children: ReactNode }) {
+function LocalizedDom() {
   const { language } = useLanguage();
 
-  const translateNode = (node: ReactNode): ReactNode => {
-    if (typeof node === "string") return translateUiText(node, language);
-    if (Array.isArray(node)) return node.map((child) => translateNode(child));
-    if (!isValidElement(node)) return node;
+  useEffect(() => {
+    if (language !== "fr") return;
 
-    const props = node.props as Record<string, unknown>;
-    const nextProps = { ...props };
-    for (const key of ["placeholder", "title", "aria-label", "alt"]) {
-      if (key in nextProps) {
-        nextProps[key] = translateUiAttribute(nextProps[key], language);
+    const localizeNode = (node: Node) => {
+      if (node.nodeType === Node.TEXT_NODE && node.nodeValue) {
+        const parent = node.parentElement;
+        if (parent && !["SCRIPT", "STYLE", "NOSCRIPT", "TEXTAREA"].includes(parent.tagName)) {
+          node.nodeValue = translateUiText(node.nodeValue, language);
+        }
+        return;
       }
-    }
 
-    if (props.children !== undefined) {
-      return cloneElement(node as React.ReactElement<Record<string, unknown>>, nextProps as Partial<Record<string, unknown>>, translateNode(props.children as ReactNode));
-    }
-    return cloneElement(node as React.ReactElement<Record<string, unknown>>, nextProps as Partial<Record<string, unknown>>);
-  };
+      if (node.nodeType !== Node.ELEMENT_NODE) return;
+      const element = node as Element;
+      for (const attribute of ["placeholder", "title", "aria-label", "alt"]) {
+        const value = element.getAttribute(attribute);
+        if (value) {
+          const translated = translateUiAttribute(value, language);
+          if (typeof translated === "string" && translated !== value) {
+            element.setAttribute(attribute, translated);
+          }
+        }
+      }
+      for (const child of Array.from(node.childNodes)) localizeNode(child);
+    };
 
-  return <>{translateNode(children)}</>;
+    localizeNode(document.body);
+
+    const observer = new MutationObserver((mutations) => {
+      for (const mutation of mutations) {
+        if (mutation.type === "characterData") {
+          localizeNode(mutation.target);
+        } else if (mutation.type === "attributes" && mutation.attributeName) {
+          const element = mutation.target as Element;
+          const value = element.getAttribute(mutation.attributeName);
+          if (value) {
+            const translated = translateUiAttribute(value, language);
+            if (typeof translated === "string" && translated !== value) {
+              element.setAttribute(mutation.attributeName, translated);
+            }
+          }
+        } else {
+          mutation.addedNodes.forEach(localizeNode);
+        }
+      }
+    });
+
+    observer.observe(document.body, {
+      subtree: true,
+      childList: true,
+      characterData: true,
+      attributes: true,
+      attributeFilter: ["placeholder", "title", "aria-label", "alt"],
+    });
+
+    return () => observer.disconnect();
+  }, [language]);
+
+  return null;
 }
 
 export function useLanguage() {
