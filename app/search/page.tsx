@@ -63,7 +63,7 @@ export default function SearchPage() {
       if (matchedBudget) setBudgetFilter(matchedBudget.value);
     }
     if (type) {
-      const matchedType = propertyTypes.find((item) => item.value === type.toLowerCase() || item.label.toLowerCase() === type.toLowerCase());
+      const typeAliases: Record<string, string> = { apartment: "apartment", "independent house": "house", house: "house", plot: "plot", commercial: "commercial" };\n      const matchedType = propertyTypes.find((item) => item.value === (typeAliases[type.toLowerCase()] ?? type.toLowerCase()) || item.label.toLowerCase() === type.toLowerCase());
       if (matchedType) setPropertyType(matchedType.value);
     }
 
