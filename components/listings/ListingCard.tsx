@@ -20,17 +20,19 @@ export default function ListingCard({ listing }: { listing: Listing }) {
 
   return (
     <article className="group overflow-hidden rounded-2xl border border-[#e5e9e1] bg-white shadow-[0_12px_35px_-28px_rgba(24,35,31,.3)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_50px_-28px_rgba(24,35,31,.35)]">
-      <Link href={`/listing/${listing.id}`} className="relative block aspect-[4/3] overflow-hidden bg-[#edf1e9]">
-        {listing.image ? (
-          <img src={listing.image} alt={listing.title} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
-        ) : (
-          <div className="flex h-full items-center justify-center text-sm text-[#899487]">Property image unavailable</div>
-        )}
+      <div className="relative aspect-[4/3] overflow-hidden bg-[#edf1e9]">
+        <Link href={`/listing/${listing.id}`} className="block h-full w-full">
+          {listing.image ? (
+            <img src={listing.image} alt={listing.title} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+          ) : (
+            <div className="flex h-full items-center justify-center text-sm text-[#899487]">Property image unavailable</div>
+          )}
+        </Link>
         {listing.verified && <span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-bold text-[#426044] shadow-sm">✓ Verified listing</span>}
-        <button type="button" aria-label={saved ? "Remove from saved properties" : "Save property"} onClick={(event) => { event.preventDefault(); event.stopPropagation(); toggleSaved(listing.id); toast.success(saved ? "Removed from saved" : "Added to saved", { id: "save-toast" }); }} className={`absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full shadow-sm backdrop-blur transition ${saved ? "bg-[#f7e6e8] text-[#b64c5b]" : "bg-white/95 text-[#526052] hover:bg-white"}`}>
+        <button type="button" aria-label={saved ? "Remove from saved properties" : "Save property"} onClick={() => { toggleSaved(listing.id); toast.success(saved ? "Removed from saved" : "Added to saved", { id: "save-toast" }); }} className={`absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full shadow-sm backdrop-blur transition ${saved ? "bg-[#f7e6e8] text-[#b64c5b]" : "bg-white/95 text-[#526052] hover:bg-white"}`}>
           {saved ? "♥" : "♡"}
         </button>
-      </Link>
+      </div>
 
       <div className="p-4">
         <div className="flex items-start justify-between gap-3">
