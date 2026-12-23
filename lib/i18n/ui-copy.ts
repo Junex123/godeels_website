@@ -256,8 +256,6 @@ const french: Record<string, string> = {
   "Results view": "Affichage des résultats",
   "Search listings and compare your shortlist": "Recherchez des annonces et comparez votre sélection",
   "Enter locality, landmark or project": "Saisissez un quartier, un lieu ou un projet",
-  "Find your place": "Trouvez votre logement",
-  "Property type": "Type de bien",
   "Popular searches": "Recherches populaires",
   "Under ₹25 lakh": "Moins de 25 lakh ₹",
   "₹25–50 lakh": "25 à 50 lakh ₹",
