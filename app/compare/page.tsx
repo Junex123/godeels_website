@@ -122,7 +122,6 @@ export default function ComparePage() {
           <div className="rounded-2xl border border-[#eadfce] bg-white p-10 text-center">
             <h2 className="font-serif text-2xl text-[#263b2d]">We couldn’t load your properties</h2>
             <p className="mt-2 text-sm text-[#788477]">Check your connection and try again.</p>
-            <button onClick={() => setListings([])} className="mt-5 rounded-xl border border-[#dce5d8] px-4 py-2 text-sm font-semibold text-[#385640]">Close</button>
           </div>
         ) : listings.length === 0 ? (
           <section className="rounded-2xl border border-dashed border-[#cbd7c7] bg-white px-6 py-16 text-center">
@@ -143,7 +142,8 @@ export default function ComparePage() {
             </div>
 
             <div className="overflow-hidden rounded-2xl border border-[#e1e7dd] bg-white shadow-[0_18px_55px_-42px_rgba(31,55,39,.35)]">
-              <div className="grid border-b border-[#e7ece4] bg-[#fbfcf9]" style={{ gridTemplateColumns: `minmax(150px, 0.8fr) repeat(${listings.length}, minmax(210px, 1fr))` }}>
+              <div className="overflow-x-auto border-b border-[#e7ece4]">
+              <div className="grid min-w-[640px] bg-[#fbfcf9]" style={{ gridTemplateColumns: `minmax(150px, 0.8fr) repeat(${listings.length}, minmax(210px, 1fr))` }}>
                 <div className="flex items-end p-5">
                   <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#8a9688]">Property overview</span>
                 </div>
@@ -167,6 +167,7 @@ export default function ComparePage() {
                     </div>
                   </div>
                 ))}
+              </div>
               </div>
 
               <div className="overflow-x-auto">
