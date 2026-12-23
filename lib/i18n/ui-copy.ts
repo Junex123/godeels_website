@@ -269,7 +269,7 @@ const englishByFrench = Object.fromEntries(
 );
 
 export function translateUiText(value: string, language: Language): string {
-  const leading = value.match(/^\\s*/)?.[0] ?? "";
+  const leading = value.match(/^\s*/)?.[0] ?? "";
   const trailing = value.match(/\\s*$/)?.[0] ?? "";
   const key = value.trim();
   const translated = language === "fr" ? french[key] : englishByFrench[key];
