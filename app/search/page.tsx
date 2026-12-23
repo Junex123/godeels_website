@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";\nimport type { ReactNode } from "react";
+import { useEffect, useMemo, useState } from "react";
+import type { ReactNode } from "react";
 import ListingCard from "@/components/listings/ListingCard";
 import { fetchListings } from "@/lib/supabase-listings";
 import { normalizeListing } from "@/lib/normalizeListing";
@@ -16,10 +17,9 @@ const localities = ["Vasai", "Virar", "Nalasopara", "Naigaon", "Bhayandar", "Mir
 const budgetRanges = [
   { value: "any", label: "Any budget", min: 0, max: Infinity },
   { value: "under-25", label: "Under ₹25 lakh", min: 0, max: 2500000 },
-  { value: "25-40", label: "₹25–40 lakh", min: 2500000, max: 4000000 },
-  { value: "40-60", label: "₹40–60 lakh", min: 4000000, max: 6000000 },
-  { value: "60-80", label: "₹60–80 lakh", min: 6000000, max: 8000000 },
-  { value: "80-100", label: "₹80 lakh–1 crore", min: 8000000, max: 10000000 },
+  { value: "25-50", label: "₹25–50 lakh", min: 2500000, max: 5000000 },
+  { value: "50-75", label: "₹50–75 lakh", min: 5000000, max: 7500000 },
+  { value: "75-100", label: "₹75 lakh–1 crore", min: 7500000, max: 10000000 },
   { value: "100-plus", label: "Above ₹1 crore", min: 10000000, max: Infinity },
 ];
 
