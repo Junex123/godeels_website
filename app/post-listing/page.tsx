@@ -115,7 +115,7 @@ ${electricityIncluded ? "• Electricity Included\n" : ""}
           "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85",
 
         images,
-        source: "Home-in",
+        source: "GoDeels CRM",
         verified: false,
         ai_match_score: 90,
         price_insight: "fair",
@@ -137,9 +137,9 @@ ${electricityIncluded ? "• Electricity Included\n" : ""}
   }
 
   return (
-    <main className="min-h-screen px-6 py-12 text-white">
+    <main className="min-h-screen bg-[#f7f8f4] px-4 py-10 text-[#26372c] sm:px-6 sm:py-14">
       <div className="mx-auto max-w-4xl rounded-2xl border border-[#e3e9df] bg-white p-6 shadow-[0_18px_55px_-42px_rgba(31,55,39,.35)] sm:p-9">
-        <h1 className="text-3xl font-bold text-gradient">{t("postListing.formTitle")}</h1>
+        <h1 className="font-serif text-3xl font-semibold tracking-tight text-[#20392b] sm:text-4xl">{t("postListing.formTitle")}</h1>
 
         <form onSubmit={handleSubmit} className="mt-8 space-y-6">
           <input
@@ -155,7 +155,7 @@ ${electricityIncluded ? "• Electricity Included\n" : ""}
             rows={5}
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            className="w-full rounded-2xl border border-white/10 bg-slate-900/60 backdrop-blur-xl px-4 py-3"
+            className="w-full rounded-xl border border-[#dfe6dc] bg-[#fffefa] px-4 py-3 text-sm text-[#344538] outline-none placeholder:text-[#9aa49a] focus:border-[#8da184] focus:ring-2 focus:ring-[#edf3e9]"
           />
 
           <div className="grid gap-4 md:grid-cols-2">
@@ -244,7 +244,7 @@ ${electricityIncluded ? "• Electricity Included\n" : ""}
               {t("postListing.hotWater")}
             </label>
 
-            <label className="flex items-center gap-3 text-sm text-slate-300">
+            <label className="flex items-center gap-3 text-sm text-[#687568]">
               <input
                 type="checkbox"
                 checked={wifiIncluded}
