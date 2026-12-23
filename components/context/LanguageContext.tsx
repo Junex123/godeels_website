@@ -86,7 +86,6 @@ function LocalizedDom() {
   const { language } = useLanguage();
 
   useEffect(() => {
-    if (language !== "fr") return;
 
     const localizeNode = (node: Node) => {
       if (node.nodeType === Node.TEXT_NODE && node.nodeValue) {
