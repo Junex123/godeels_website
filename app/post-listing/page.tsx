@@ -35,10 +35,10 @@ export default function PostListingPage() {
 
   if (!isLoggedIn) {
     return (
-      <main className="min-h-screen px-6 py-12 text-white">
-        <div className="mx-auto max-w-xl rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl p-8 text-center">
-          <h1 className="text-3xl font-bold text-gradient">{t("postListing.title")}</h1>
-          <p className="mt-4 text-slate-400">{t("postListing.pleaseSignIn")}</p>
+      <main className="min-h-screen bg-[#f7f8f4] px-4 py-10 text-[#26372c] sm:px-6 sm:py-14">
+        <div className="mx-auto max-w-xl rounded-2xl border border-[#e3e9df] bg-white p-8 text-center shadow-sm">
+          <h1 className="font-serif text-3xl font-semibold tracking-tight text-[#20392b] sm:text-4xl">{t("postListing.title")}</h1>
+          <p className="mt-4 text-sm leading-6 text-[#788477]">{t("postListing.pleaseSignIn")}</p>
         </div>
       </main>
     );
@@ -138,7 +138,7 @@ ${electricityIncluded ? "• Electricity Included\n" : ""}
 
   return (
     <main className="min-h-screen px-6 py-12 text-white">
-      <div className="mx-auto max-w-3xl rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl p-8">
+      <div className="mx-auto max-w-4xl rounded-2xl border border-[#e3e9df] bg-white p-6 shadow-[0_18px_55px_-42px_rgba(31,55,39,.35)] sm:p-9">
         <h1 className="text-3xl font-bold text-gradient">{t("postListing.formTitle")}</h1>
 
         <form onSubmit={handleSubmit} className="mt-8 space-y-6">
@@ -147,7 +147,7 @@ ${electricityIncluded ? "• Electricity Included\n" : ""}
             placeholder={t("postListing.titlePlaceholder")}
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            className="w-full rounded-2xl border border-white/10 bg-slate-900/60 backdrop-blur-xl px-4 py-3"
+            className="w-full rounded-xl border border-[#dfe6dc] bg-[#fffefa] px-4 py-3 text-sm text-[#344538] outline-none placeholder:text-[#9aa49a] focus:border-[#8da184] focus:ring-2 focus:ring-[#edf3e9]"
           />
 
           <textarea
@@ -176,7 +176,7 @@ ${electricityIncluded ? "• Electricity Included\n" : ""}
             />
 
             <div className="space-y-3 md:col-span-2">
-              <label className="text-sm font-medium text-slate-300">
+              <label className="text-sm font-medium text-[#526252]">
                 {t("postListing.propertyAddress")}
               </label>
 
@@ -193,7 +193,7 @@ ${electricityIncluded ? "• Electricity Included\n" : ""}
 />
 
               {latitude && longitude && (
-                <div className="rounded-2xl border border-emerald-400/20 bg-emerald-400/10 p-3 text-sm text-emerald-300">
+                <div className="rounded-2xl border border-emerald-400/20 bg-emerald-400/10 p-3 text-sm text-[#54704f]">
                   {t("postListing.locationSelected")}
                   <br />
                   Lat: {latitude.toFixed(5)}
@@ -230,12 +230,12 @@ ${electricityIncluded ? "• Electricity Included\n" : ""}
             </select>
           </div>
 
-          <div className="space-y-3 rounded-2xl border border-white/10 bg-slate-900/60 backdrop-blur-xl/50 p-4">
-            <h3 className="text-sm font-medium text-white">
+          <div className="space-y-3 rounded-xl border border-[#e3e9df] bg-[#f8faf6] p-4">
+            <h3 className="text-sm font-semibold text-[#344538]">
               {t("postListing.includedAmenities")}
             </h3>
 
-            <label className="flex items-center gap-3 text-sm text-slate-300">
+            <label className="flex items-center gap-3 text-sm text-[#687568]">
               <input
                 type="checkbox"
                 checked={hotWaterIncluded}
@@ -282,11 +282,11 @@ ${electricityIncluded ? "• Electricity Included\n" : ""}
               multiple
               accept="image/*"
               onChange={handleImageUpload}
-              className="block w-full text-sm text-slate-300"
+              className="block w-full rounded-xl border border-[#dfe6dc] bg-[#fffefa] p-3 text-sm text-[#687568] file:mr-4 file:rounded-lg file:border-0 file:bg-[#edf3e9] file:px-4 file:py-2 file:text-xs file:font-semibold file:text-[#365b42]"
             />
 
             {uploading && (
-              <p className="mt-3 text-sm text-cyan-300">
+              <p className="mt-3 text-sm text-[#54704f]">
                 {t("postListing.uploading")}
               </p>
             )}
@@ -298,7 +298,7 @@ ${electricityIncluded ? "• Electricity Included\n" : ""}
                     key={index}
                     src={img}
                     alt="Uploaded"
-                    className="h-24 w-full rounded-2xl object-cover"
+                    className="h-24 w-full rounded-xl border border-[#e3e9df] object-cover"
                   />
                 ))}
               </div>
@@ -307,7 +307,7 @@ ${electricityIncluded ? "• Electricity Included\n" : ""}
 
           <button
             type="submit"
-            className="rounded-2xl btn-gradient px-5 py-3 font-medium text-white"
+            className="rounded-xl bg-[#254633] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#365b42] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {t("postListing.submitBtn")}
           </button>
