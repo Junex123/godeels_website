@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";\nimport type { ReactNode } from "react";
 import ListingCard from "@/components/listings/ListingCard";
 import { fetchListings } from "@/lib/supabase-listings";
 import { normalizeListing } from "@/lib/normalizeListing";
@@ -15,7 +15,7 @@ const localities = ["Vasai", "Virar", "Nalasopara", "Naigaon", "Bhayandar", "Mir
 
 const budgetRanges = [
   { value: "any", label: "Any budget", min: 0, max: Infinity },
-  { value: "under-25", label: "Below ₹25 lakh", min: 0, max: 2500000 },
+  { value: "under-25", label: "Under ₹25 lakh", min: 0, max: 2500000 },
   { value: "25-40", label: "₹25–40 lakh", min: 2500000, max: 4000000 },
   { value: "40-60", label: "₹40–60 lakh", min: 4000000, max: 6000000 },
   { value: "60-80", label: "₹60–80 lakh", min: 6000000, max: 8000000 },
@@ -37,7 +37,7 @@ function formatPrice(price: number) {
   return `₹${price.toLocaleString("en-IN")}`;
 }
 
-function SectionHeading({ children }: { children: React.ReactNode }) {
+function SectionHeading({ children }: { children: ReactNode }) {
   return <h3 className="mb-3 text-[13px] font-bold tracking-wide text-[#26372d]">{children}</h3>;
 }
 
@@ -284,7 +284,7 @@ export default function SearchPage() {
                 </div>
               </div>
               <div className="py-5">
-                <SectionHeading>Carpet / built-up area</SectionHeading>
+                <SectionHeading>Property area</SectionHeading>
                 <select value={minArea} onChange={(event) => setMinArea(event.target.value)} className="w-full border border-[#e4dfd4] bg-[#fffefa] px-3 py-2.5 text-sm text-[#39463b] outline-none focus:border-[#a99570]">
                   <option value="any">Any area</option><option value="300">300+ sq.ft.</option><option value="500">500+ sq.ft.</option><option value="700">700+ sq.ft.</option><option value="900">900+ sq.ft.</option><option value="1200">1,200+ sq.ft.</option><option value="1500">1,500+ sq.ft.</option>
                 </select>
