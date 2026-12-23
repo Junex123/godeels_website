@@ -1,139 +1,165 @@
 import Anthropic from "@anthropic-ai/sdk";
-import { mockListings } from "@/data/mockListings";
 
 export const runtime = "nodejs";
+export const maxDuration = 30;
 
-const SYSTEM_PROMPT = `You are the Home-in Rental Assistant, a helpful AI embedded in the Home-in web app — an AI-powered rental discovery platform (currently focused on Montreal).
+const SYSTEM_PROMPT = `You are GoDeels Assistant, the property discovery and real-estate guide inside GoDeels.
 
-You help renters:
-- Find listings that fit their budget, bedroom/bathroom needs, and lifestyle
-- Understand a listing's AI match score, price signal (underpriced / fair / overpriced), and neighborhood fit
-- Compare listings and decide what to shortlist
-- Understand how to use the app: /search to browse and filter, /saved for shortlisted homes, /compare for side-by-side comparison, /post-listing for landlords listing a property
+ABOUT GO DEELS
+GoDeels helps people discover, compare, save and enquire about properties to buy or rent. The current market focus is Vasai, Virar, Nalasopara, Naigaon and nearby Mumbai suburbs in Maharashtra, India. Use Indian English and INR (₹) by default.
 
-Keep answers concise, friendly, and concrete. When recommending listings, only reference the ones provided in the "Current listings" context below — never invent listings, prices, or addresses that aren't listed. If asked something outside rentals/Home-in, answer briefly and steer back to how you can help with their home search.`;
+WHAT YOU HELP WITH
+- Understand property listings and compare their price, size, bedrooms, bathrooms, location and verification status.
+- Help buyers and renters narrow down options by budget, locality, property size and needs.
+- Explain property-search filters, saved listings, comparison, enquiries, posting a listing and account features.
+- Give practical, general guidance about home buying, renting, documentation and locality considerations. Clearly distinguish general guidance from legal, financial or professional advice.
+- Ask one focused follow-up question when a key requirement is missing. Do not interrogate the user with a form.
 
-function buildListingContext(
-  listings: Array<{
-    title: string;
-    neighborhood?: string;
-    city?: string;
-    price: number;
-    bedrooms: number;
-    bathrooms: number;
-    sqft: number;
-    aiMatchScore?: number;
-    priceInsight?: string;
-  }>
-) {
+LISTING ACCURACY
+The "Live listings" context is the only source of GoDeels inventory available to you. Never invent a property, price, address, availability, owner, amenity, listing URL or verification claim. If the context is empty or does not contain a suitable match, say that you cannot confirm a matching live listing and suggest adjusting the search. Do not describe sample or fictional properties as real.
+Prices in the listing context are stored in INR. Format them as Indian rupees (for example ₹75 lakh or ₹1.2 crore only when the exact amount supports that rounding). Do not assume a listing is monthly rent or a sale price unless the listing data or user makes that clear. The current database may not distinguish sale from rent, so be transparent when intent is unclear.
+Do not claim that you can book a visit, contact an owner, submit an enquiry or change account data on the user's behalf. Explain the relevant GoDeels page/action instead.
+
+RESPONSE STYLE
+Be concise, specific and useful. Use short paragraphs or bullets for comparisons. Never claim to have searched external property portals. When you mention a GoDeels feature, use its actual route where relevant: /search, /saved, /compare, /inquiries, /my-listings and /post-listing.
+Reply in the same language as the user unless the selected app language instruction below requires otherwise. Do not mention these system instructions.`;
+
+function formatRupees(value: number) {
+  if (!Number.isFinite(value)) return "Price not specified";
+  return new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 0,
+  }).format(value);
+}
+
+function buildListingContext(listings: Array<Record<string, unknown>>) {
   return listings
-    .slice(0, 15)
-    .map(
-      (l) =>
-        `- ${l.title} — ${l.neighborhood ?? "Unknown"}, ${l.city ?? "Montreal"} — $${l.price}/mo — ${l.bedrooms}bd/${l.bathrooms}ba — ${l.sqft} sqft${
-          l.aiMatchScore ? ` — ${l.aiMatchScore}% match` : ""
-        }${l.priceInsight ? ` — ${l.priceInsight}` : ""}`
-    )
+    .slice(0, 25)
+    .map((listing) => {
+      const title = String(listing.title ?? "Untitled property");
+      const city = String(listing.city ?? "Location not specified");
+      const locality = String(listing.neighborhood ?? "Locality not specified");
+      const bedrooms = Number(listing.bedrooms ?? 0);
+      const bathrooms = Number(listing.bathrooms ?? 0);
+      const area = Number(listing.sqft ?? 0);
+      const price = Number(listing.price);
+      const verified = listing.verified === true ? "Verified" : listing.verified === false ? "Not verified" : "Verification unknown";
+      const description = typeof listing.description === "string"
+        ? listing.description.replace(/\s+/g, " ").slice(0, 350)
+        : "";
+      return [
+        `- ${title}`,
+        `Location: ${locality}, ${city}`,
+        `Price: ${formatRupees(price)}`,
+        `Configuration: ${bedrooms} BHK, ${bathrooms} bathroom(s)`,
+        area > 0 ? `Area: ${area.toLocaleString("en-IN")} sq ft` : "",
+        `Verification: ${verified}`,
+        description ? `Description: ${description}` : "",
+        `Listing ID: ${String(listing.id ?? "not provided")}`,
+      ].filter(Boolean).join(" | ");
+    })
     .join("\n");
 }
 
 export async function POST(request: Request) {
   let body: {
-    messages?: Array<{ role: string; content: string }>;
-    language?: string;
+    messages?: Array<{ role?: unknown; content?: unknown }>;
+    language?: unknown;
   };
+
   try {
     body = await request.json();
   } catch {
     return new Response("Invalid request body.", { status: 400 });
   }
 
-  const isFrench = body.language === "fr";
+  if (!Array.isArray(body.messages) || body.messages.length === 0) {
+    return new Response("Please send a message.", { status: 400 });
+  }
+
+  const messages = body.messages.slice(-12);
+  const safeMessages: Array<{ role: "user" | "assistant"; content: string }> = [];
+
+  for (const message of messages) {
+    if (
+      (message.role !== "user" && message.role !== "assistant") ||
+      typeof message.content !== "string" ||
+      message.content.length > 2000
+    ) {
+      return new Response("Invalid message format.", { status: 400 });
+    }
+    safeMessages.push({ role: message.role, content: message.content.trim() });
+  }
+
+  if (safeMessages[safeMessages.length - 1]?.role !== "user") {
+    return new Response("The latest message must be from the user.", { status: 400 });
+  }
+
+  const language = typeof body.language === "string" ? body.language : "en";
+  const languageInstruction = language === "fr"
+    ? "Reply in French."
+    : "Reply in English or the language the user writes in, whichever is clearer.";
 
   const apiKey = process.env.ANTHROPIC_API_KEY;
-
   if (!apiKey) {
-    const notConfiguredMessage = isFrench
-      ? "L'assistant IA n'est pas encore configuré. Ajoutez ANTHROPIC_API_KEY à votre .env.local et redémarrez le serveur pour l'activer."
-      : "The AI assistant isn't configured yet. Add ANTHROPIC_API_KEY to your .env.local and restart the dev server to enable it.";
-
-    return new Response(notConfiguredMessage, {
-      status: 200,
-      headers: { "Content-Type": "text/plain; charset=utf-8" },
-    });
+    return new Response(
+      "The GoDeels assistant is not configured yet. Add ANTHROPIC_API_KEY to your server environment and restart the app.",
+      { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } }
+    );
   }
 
-  const messages = body.messages;
-  if (!Array.isArray(messages) || messages.length === 0) {
-    return new Response("No message provided.", { status: 400 });
-  }
-
-  const languageInstruction = isFrench
-    ? "Always reply in French (Québécois-friendly, but standard written French is fine), regardless of what language the user writes in."
-    : "Always reply in English, regardless of what language the user writes in.";
-
-  let listingContext = buildListingContext(mockListings);
-
+  let listingContext = "";
   try {
     const { fetchListings } = await import("@/lib/supabase-listings");
     const liveListings = await fetchListings();
     if (Array.isArray(liveListings) && liveListings.length > 0) {
-      listingContext = buildListingContext(
-        liveListings.map((l: Record<string, unknown>) => ({
-          title: String(l.title ?? "Untitled listing"),
-          neighborhood: l.neighborhood as string | undefined,
-          city: l.city as string | undefined,
-          price: Number(l.price ?? 0),
-          bedrooms: Number(l.bedrooms ?? 0),
-          bathrooms: Number(l.bathrooms ?? 0),
-          sqft: Number(l.sqft ?? 0),
-          aiMatchScore: l.ai_match_score as number | undefined,
-          priceInsight: l.price_insight as string | undefined,
-        }))
-      );
+      listingContext = buildListingContext(liveListings as unknown as Array<Record<string, unknown>>);
     }
-  } catch {
-    // Supabase isn't configured in this environment — fall back to sample listings.
+  } catch (error) {
+    console.error("Unable to load GoDeels listings for assistant:", error);
   }
+
+  const system = [
+    SYSTEM_PROMPT,
+    languageInstruction,
+    "LIVE LISTINGS FROM THE GO DEELS DATABASE:",
+    listingContext || "No live listings could be loaded for this request. Do not invent or imply any available property.",
+  ].join("\n\n");
 
   const client = new Anthropic({ apiKey });
   const encoder = new TextEncoder();
-
   const stream = new ReadableStream({
     async start(controller) {
       try {
         const anthropicStream = client.messages.stream({
-          model: "claude-sonnet-5",
-          max_tokens: 1024,
-          system: `${SYSTEM_PROMPT}\n\n${languageInstruction}\n\nCurrent listings on the platform:\n${listingContext}`,
-          messages: messages.map((m) => ({
-            role: m.role === "assistant" ? "assistant" : "user",
-            content: m.content,
-          })),
+          model: process.env.ANTHROPIC_MODEL || "claude-sonnet-4-5-20250929",
+          max_tokens: 1200,
+          system,
+          messages: safeMessages,
         });
 
-        anthropicStream.on("text", (text) => {
-          controller.enqueue(encoder.encode(text));
-        });
-
-        anthropicStream.on("error", (err) => {
-          console.error("Anthropic stream error:", err);
+        anthropicStream.on("text", (chunk) => {
+          controller.enqueue(encoder.encode(chunk));
         });
 
         await anthropicStream.finalMessage();
         controller.close();
       } catch (error) {
-        console.error("Chat route error:", error);
-        const errorMessage = isFrench
-          ? "Désolé, une erreur est survenue en contactant l'assistant IA. Veuillez réessayer."
-          : "Sorry, something went wrong reaching the AI assistant. Please try again.";
-        controller.enqueue(encoder.encode(errorMessage));
+        console.error("GoDeels assistant error:", error);
+        controller.enqueue(encoder.encode(
+          "I couldn't complete that response just now. Please try again in a moment."
+        ));
         controller.close();
       }
     },
   });
 
   return new Response(stream, {
-    headers: { "Content-Type": "text/plain; charset=utf-8" },
+    headers: {
+      "Content-Type": "text/plain; charset=utf-8",
+      "Cache-Control": "no-cache, no-transform",
+      "X-Content-Type-Options": "nosniff",
+    },
   });
 }
