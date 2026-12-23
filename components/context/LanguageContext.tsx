@@ -91,7 +91,8 @@ function LocalizedDom() {
       if (node.nodeType === Node.TEXT_NODE && node.nodeValue) {
         const parent = node.parentElement;
         if (parent && !["SCRIPT", "STYLE", "NOSCRIPT", "TEXTAREA"].includes(parent.tagName)) {
-          node.nodeValue = translateUiText(node.nodeValue, language);
+          const translated = translateUiText(node.nodeValue, language);
+          if (translated !== node.nodeValue) node.nodeValue = translated;
         }
         return;
       }
