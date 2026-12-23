@@ -172,6 +172,62 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:px-10 lg:py-24">
+        <div className="mb-10 max-w-2xl">
+          <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.2em] text-[#78866f]">A clearer way forward</p>
+          <h2 className="text-3xl font-semibold tracking-[-0.045em] sm:text-5xl">Good decisions start with better tools.</h2>
+          <p className="mt-4 max-w-xl text-sm leading-7 text-[#6e786f]">From the first search to the final shortlist, keep the important parts of your property journey in one place.</p>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <Link href="/search" className="group rounded-2xl border border-[#e6e8e1] bg-white p-6 transition hover:-translate-y-1 hover:shadow-lg">
+            <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#eff3e9] text-xl text-[#496448]">⌕</span>
+            <h3 className="mt-7 text-lg font-semibold">Smarter property discovery</h3>
+            <p className="mt-2 text-sm leading-6 text-[#7d867e]">Narrow down options by location, budget and the details that matter to you.</p>
+            <span className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#496448]">Explore homes <ArrowIcon /></span>
+          </Link>
+          <Link href="/compare" className="group rounded-2xl border border-[#e6e8e1] bg-white p-6 transition hover:-translate-y-1 hover:shadow-lg">
+            <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#eff3e9] text-xl text-[#496448]">⇄</span>
+            <h3 className="mt-7 text-lg font-semibold">Compare your shortlist</h3>
+            <p className="mt-2 text-sm leading-6 text-[#7d867e]">Put shortlisted properties side by side to weigh space, price and features.</p>
+            <span className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#496448]">Compare properties <ArrowIcon /></span>
+          </Link>
+          <Link href="/saved" className="group rounded-2xl border border-[#e6e8e1] bg-white p-6 transition hover:-translate-y-1 hover:shadow-lg">
+            <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#eff3e9] text-xl text-[#496448]">♡</span>
+            <h3 className="mt-7 text-lg font-semibold">Keep favourites close</h3>
+            <p className="mt-2 text-sm leading-6 text-[#7d867e]">Save interesting homes and return to your options whenever you are ready.</p>
+            <span className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#496448]">View saved homes <ArrowIcon /></span>
+          </Link>
+          <Link href="/search" className="group rounded-2xl border border-[#e6e8e1] bg-white p-6 transition hover:-translate-y-1 hover:shadow-lg">
+            <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#eff3e9] text-xl text-[#496448]">⌖</span>
+            <h3 className="mt-7 text-lg font-semibold">Think beyond the home</h3>
+            <p className="mt-2 text-sm leading-6 text-[#7d867e]">Explore a property's surrounding area and consider the everyday commute and essentials.</p>
+            <span className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#496448]">Discover locations <ArrowIcon /></span>
+          </Link>
+        </div>
+      </section>
+
+      <section className="bg-[#f0f1eb] py-20 lg:py-24">
+        <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[1.1fr_.9fr] lg:items-center lg:px-10">
+          <div>
+            <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.2em] text-[#78866f]">For owners and sellers</p>
+            <h2 className="max-w-xl text-3xl font-semibold leading-[1.1] tracking-[-0.05em] sm:text-5xl">Your property deserves the right attention.</h2>
+            <p className="mt-5 max-w-xl text-sm leading-7 text-[#6e786f]">Share your property with people looking to make their next move. Create a listing and manage your property enquiries from your GoDeels account.</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/post-listing" className="inline-flex items-center gap-3 rounded-xl bg-[#183329] px-6 py-4 text-sm font-bold text-white transition hover:bg-[#274b3b]">Post your property <ArrowIcon /></Link>
+              <Link href="/my-listings" className="inline-flex items-center gap-3 rounded-xl border border-[#cfd6ca] px-6 py-4 text-sm font-semibold text-[#314b38] transition hover:bg-white">Manage listings <ArrowIcon /></Link>
+            </div>
+          </div>
+          <div className="rounded-[26px] bg-white p-7 shadow-[0_24px_70px_-45px_rgba(24,51,41,.35)] sm:p-9">
+            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#84917e]">A simple process</p>
+            <div className="mt-6 space-y-6">
+              <div className="flex gap-4"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#eff3e9] text-xs font-bold text-[#496448]">01</span><div><h3 className="font-semibold">Create your listing</h3><p className="mt-1 text-sm leading-6 text-[#7d867e]">Add the property details, location and photos.</p></div></div>
+              <div className="flex gap-4"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#eff3e9] text-xs font-bold text-[#496448]">02</span><div><h3 className="font-semibold">Manage enquiries</h3><p className="mt-1 text-sm leading-6 text-[#7d867e]">Keep track of people interested in your property.</p></div></div>
+              <div className="flex gap-4"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#eff3e9] text-xs font-bold text-[#496448]">03</span><div><h3 className="font-semibold">Move the conversation forward</h3><p className="mt-1 text-sm leading-6 text-[#7d867e]">Follow up and organise the next steps.</p></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[.9fr_1.1fr] lg:items-center lg:gap-20 lg:px-10 lg:py-28">
         <div className="relative min-h-[440px] overflow-hidden rounded-[28px] bg-[#d8ded3]">
           <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=90')" }} />
