@@ -86,12 +86,13 @@ export default function HomePage() {
     router.push(`/search?${params.toString()}`);
   }
 
-  function searchFor(next: Partial<{ intent: SearchMode; location: string; budget: string; type: string }>) {
+  function searchFor(next: Partial<{ intent: SearchMode; location: string; budget: string; type: string; bedrooms: string }>) {
     const params = new URLSearchParams();
     params.set("intent", (next.intent ?? mode).toLowerCase().replace(" ", "-"));
     if (next.location) params.set("location", next.location);
     if (next.budget && next.budget !== "Any budget") params.set("budget", next.budget);
     if (next.type && next.type !== "any") params.set("type", next.type);
+    if (next.bedrooms) params.set("bedrooms", next.bedrooms);
     router.push(`/search?${params.toString()}`);
   }
 
@@ -205,6 +206,16 @@ export default function HomePage() {
           </div>
           <div className="flex flex-wrap gap-2">
             {budgets.map((item) => <button key={item.value} type="button" onClick={() => searchFor({ budget: item.value })} className="rounded-full border border-[#d8d1c6] bg-[#fffefa] px-4 py-2.5 text-sm font-semibold text-[#303a3e] transition hover:border-[#ed634b] hover:bg-[#ed634b] hover:text-white focus:outline-none focus:ring-2 focus:ring-[#ed634b]">{item.label} <span className="ml-1 text-[#ed634b] group-hover:text-white">↗</span></button>)}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-[#e8e3da] bg-[#fffefa] py-9">
+        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:px-10">
+          <div><p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#ed634b]">Shortlist by size</p><h2 className="mt-1 text-xl font-semibold tracking-[-.04em] text-[#202a30]">How much space do you need?</h2></div>
+          <div className="flex flex-wrap gap-2">
+            {["1", "2", "3", "4+"].map((bedrooms) => <button key={bedrooms} type="button" onClick={() => searchFor({ bedrooms })} className="group min-w-[76px] rounded-xl border border-[#e4ded4] bg-[#f8f6f1] px-4 py-3 text-left transition hover:-translate-y-0.5 hover:border-[#edb0a4] hover:bg-[#fff1ed]"><span className="block text-lg font-bold text-[#263138]">{bedrooms}</span><span className="text-[10px] font-semibold uppercase tracking-wider text-[#858b87]">BHK homes</span></button>)}
+            <button type="button" onClick={() => searchFor({})} className="rounded-xl border border-[#e4ded4] px-4 py-3 text-xs font-bold text-[#dc5c45] transition hover:border-[#ed634b] hover:bg-[#fff1ed]">All homes <Arrow /></button>
           </div>
         </div>
       </section>
