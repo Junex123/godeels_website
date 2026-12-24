@@ -178,7 +178,7 @@ export default function HomePage() {
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-8 gap-y-3 border-t border-white/20 px-5 py-5 text-[10px] font-bold uppercase tracking-[.16em] text-white/55 sm:px-8 lg:px-10">
           <span className="text-white/90">One marketplace</span><span>Homes</span><span>New developments</span><span>Commercial spaces</span><span>Property discovery</span>
         </div>
-      </motion.section>
+      </section>
 
       <motion.section className="border-b border-[#e7e3dc] bg-[#fffefa]" initial={reduceMotion ? false : { opacity: 0, y: 22 }} whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.55, ease: "easeOut" }}>
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-px px-5 sm:grid-cols-4 sm:px-8 lg:px-10">
