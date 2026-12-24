@@ -12,7 +12,7 @@ function LanguageToggle({ className = "" }: { className?: string }) {
 
   return (
     <div
-      className={`flex items-center rounded-full border border-[#e2e8de] bg-white p-0.5 text-xs font-medium ${className}`}
+      className={`flex items-center rounded-full border border-[#e8e3da] bg-white p-0.5 text-xs font-medium ${className}`}
       role="group"
       aria-label="Language"
     >
@@ -20,8 +20,8 @@ function LanguageToggle({ className = "" }: { className?: string }) {
         onClick={() => setLanguage("en")}
         className={`rounded-full px-2.5 py-1 transition ${
           language === "en"
-            ? "bg-[#254633] text-white"
-            : "text-[#758176] hover:text-[#254633]"
+            ? "bg-[#ed634b] text-white"
+            : "text-[#7b827f] hover:text-[#ed634b]"
         }`}
       >
         EN
@@ -30,8 +30,8 @@ function LanguageToggle({ className = "" }: { className?: string }) {
         onClick={() => setLanguage("fr")}
         className={`rounded-full px-2.5 py-1 transition ${
           language === "fr"
-            ? "bg-[#254633] text-white"
-            : "text-[#758176] hover:text-[#254633]"
+            ? "bg-[#ed634b] text-white"
+            : "text-[#7b827f] hover:text-[#ed634b]"
         }`}
       >
         FR
@@ -65,20 +65,20 @@ export default function Navbar() {
   }
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-[#e5e9e1] bg-[#fffdf8]/95 backdrop-blur-xl">
+    <nav className="sticky top-0 z-50 border-b border-[#e8e3da] bg-[#fffefa]/95 backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
         <Link
           href="/"
           className="flex items-center gap-2 text-lg font-bold tracking-tight"
           onClick={() => setMenuOpen(false)}
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 to-cyan-400 text-white shadow-[0_0_20px_-4px_rgba(139,92,246,0.8)]">
+          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#ed634b] text-white shadow-[0_8px_22px_-8px_rgba(237,99,75,.8)]">
             <HomeInMark className="h-5 w-5" />
           </span>
-          <span className="font-serif text-[#254633]">GoDeels</span>
+          <span className="font-sans font-black tracking-[-.06em] text-[#172027]">GoDeels</span>
         </Link>
 
-        <div className="hidden items-center gap-1 text-sm text-[#536255] lg:flex">
+        <div className="hidden items-center gap-1 text-sm text-[#59615f] lg:flex">
           {LINKS.map((link) => {
             const active = pathname === link.href;
             return (
@@ -87,8 +87,8 @@ export default function Navbar() {
                 href={link.href}
                 className={`rounded-full px-3 py-2 transition ${
                   active
-                    ? "bg-[#edf3e9] text-[#254633]"
-                    : "hover:bg-[#f2f5ef] hover:text-[#254633]"
+                    ? "bg-[#f9e8e3] text-[#b94734]"
+                    : "hover:bg-[#f8eee9] hover:text-[#d6533d]"
                 }`}
               >
                 {link.label}
@@ -102,12 +102,12 @@ export default function Navbar() {
 
           {isLoggedIn ? (
             <>
-              <span className="text-[#758176]">
+              <span className="text-[#7b827f]">
                 {t("nav.greeting", { name: user?.name ?? "" })}
               </span>
               <button
                 onClick={handleLogout}
-                className="rounded-full border border-[#dfe6dc] bg-white px-4 py-2 text-[#526252] transition hover:border-[#9fb294] hover:text-[#254633]"
+                className="rounded-full border border-[#e5e0d7] bg-white px-4 py-2 text-[#505b5d] transition hover:border-[#edb0a4] hover:text-[#d6533d]"
               >
                 {t("nav.logout")}
               </button>
@@ -116,13 +116,13 @@ export default function Navbar() {
             <>
               <Link
                 href="/signin"
-                className="rounded-full px-3 py-2 text-[#667466] transition hover:text-[#254633]"
+                className="rounded-full px-3 py-2 text-[#69716f] transition hover:text-[#ed634b]"
               >
                 {t("nav.signIn")}
               </Link>
               <Link
                 href="/signup"
-                className="btn-gradient rounded-full bg-[#254633] px-4 py-2 font-medium text-white transition hover:bg-[#365b42]"
+                className="btn-gradient rounded-full bg-[#172027] px-4 py-2 font-medium text-white transition hover:bg-[#ed634b]"
               >
                 {t("nav.signUp")}
               </Link>
@@ -138,21 +138,21 @@ export default function Navbar() {
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((prev) => !prev)}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#dfe6dc] bg-white text-[#254633]"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#e5e0d7] bg-white text-[#254633]"
           >
             <span className="relative block h-4 w-5">
               <span
-                className={`absolute left-0 top-0 h-0.5 w-5 bg-white transition-transform ${
+                className={`absolute left-0 top-0 h-0.5 w-5 bg-[#172027] transition-transform ${
                   menuOpen ? "translate-y-[7px] rotate-45" : ""
                 }`}
               />
               <span
-                className={`absolute left-0 top-[7px] h-0.5 w-5 bg-white transition-opacity ${
+                className={`absolute left-0 top-[7px] h-0.5 w-5 bg-[#172027] transition-opacity ${
                   menuOpen ? "opacity-0" : "opacity-100"
                 }`}
               />
               <span
-                className={`absolute left-0 top-[14px] h-0.5 w-5 bg-white transition-transform ${
+                className={`absolute left-0 top-[14px] h-0.5 w-5 bg-[#172027] transition-transform ${
                   menuOpen ? "-translate-y-[7px] -rotate-45" : ""
                 }`}
               />
@@ -162,11 +162,11 @@ export default function Navbar() {
       </div>
 
       <div
-        className={`overflow-hidden border-t border-[#e5e9e1] bg-[#fffdf8] backdrop-blur-2xl transition-[max-height] duration-300 ease-in-out lg:hidden ${
+        className={`overflow-hidden border-t border-[#e8e3da] bg-[#fffefa] backdrop-blur-2xl transition-[max-height] duration-300 ease-in-out lg:hidden ${
           menuOpen ? "max-h-[28rem]" : "max-h-0 border-t-0"
         }`}
       >
-        <div className="flex flex-col gap-1 px-6 py-4 text-sm text-[#536255]">
+        <div className="flex flex-col gap-1 px-6 py-4 text-sm text-[#59615f]">
           {LINKS.map((link) => (
             <Link
               key={link.href}
@@ -174,15 +174,15 @@ export default function Navbar() {
               onClick={() => setMenuOpen(false)}
               className={`rounded-xl px-3 py-3 transition ${
                 pathname === link.href
-                  ? "bg-[#edf3e9] text-[#254633]"
-                  : "hover:bg-[#f2f5ef] hover:text-[#254633]"
+                  ? "bg-[#f9e8e3] text-[#b94734]"
+                  : "hover:bg-[#f8eee9] hover:text-[#d6533d]"
               }`}
             >
               {link.label}
             </Link>
           ))}
 
-          <div className="mt-2 border-t border-[#e5e9e1] pt-3">
+          <div className="mt-2 border-t border-[#e8e3da] pt-3">
             {isLoggedIn ? (
               <div className="flex items-center justify-between px-3">
                 <span className="text-slate-400">
@@ -190,7 +190,7 @@ export default function Navbar() {
                 </span>
                 <button
                   onClick={handleLogout}
-                  className="rounded-full border border-[#dfe6dc] bg-white px-4 py-2 text-[#526252]"
+                  className="rounded-full border border-[#e5e0d7] bg-white px-4 py-2 text-[#505b5d]"
                 >
                   {t("nav.logout")}
                 </button>
@@ -200,14 +200,14 @@ export default function Navbar() {
                 <Link
                   href="/signin"
                   onClick={() => setMenuOpen(false)}
-                  className="flex-1 rounded-full border border-[#dfe6dc] bg-white px-4 py-2 text-center text-[#526252]"
+                  className="flex-1 rounded-full border border-[#e5e0d7] bg-white px-4 py-2 text-center text-[#505b5d]"
                 >
                   {t("nav.signIn")}
                 </Link>
                 <Link
                   href="/signup"
                   onClick={() => setMenuOpen(false)}
-                  className="btn-gradient flex-1 rounded-full bg-[#254633] px-4 py-2 text-center font-medium text-white"
+                  className="btn-gradient flex-1 rounded-full bg-[#172027] px-4 py-2 text-center font-medium text-white"
                 >
                   {t("nav.signUp")}
                 </Link>
