@@ -64,12 +64,14 @@ export default function SearchPage() {
     const location = params.get("location");
     const budget = params.get("budget");
     const type = params.get("type");
+    const bedrooms = params.get("bedrooms");
 
     if (intent) {
       const matchedMode = modes.find((item) => item.toLowerCase().replace(" ", "-") === intent.toLowerCase());
       if (matchedMode) setMode(matchedMode);
     }
     if (location) setSearchTerm(location);
+    if (bedrooms && ["1", "2", "3", "4+"].includes(bedrooms)) setBedroomFilter(bedrooms);
     if (budget) {
       const normalized = budget.toLowerCase().replaceAll(" ", "");
       const matched = budgetRanges.find((item) => item.label.toLowerCase().replaceAll(" ", "") === normalized);
