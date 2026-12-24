@@ -12,11 +12,11 @@ type SearchMode = "Buy" | "Rent" | "New projects" | "Commercial";
 const modes: SearchMode[] = ["Buy", "Rent", "New projects", "Commercial"];
 
 const regions = [
-  { name: "South Mumbai", note: "Heritage addresses & city living", query: "South Mumbai", image: "https://images.unsplash.com/photo-1567157577867-05ccb1388e66?auto=format&fit=crop&w=1000&q=85", size: "lg:col-span-2" },
-  { name: "Western Suburbs", note: "Coastal neighbourhoods & city connections", query: "Western Suburbs Mumbai", image: "https://images.unsplash.com/photo-1595658658481-d53d3f999875?auto=format&fit=crop&w=1000&q=85", size: "lg:col-span-2" },
-  { name: "Thane", note: "Established communities & new spaces", query: "Thane", image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85", size: "lg:col-span-1" },
-  { name: "Navi Mumbai", note: "Planned neighbourhoods & opportunity", query: "Navi Mumbai", image: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1000&q=85", size: "lg:col-span-1" },
-  { name: "Vasai–Virar", note: "More room for the next chapter", query: "Vasai Virar", image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85", size: "lg:col-span-2" },
+  { name: "Vasai–Virar", note: "More room for the next chapter", query: "Vasai Virar", image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=85", places: ["Vasai East", "Vasai West", "Naigaon", "Nalasopara East", "Nalasopara West", "Virar East", "Virar West"] },
+  { name: "Western Suburbs", note: "Coastal neighbourhoods & city connections", query: "Western Suburbs Mumbai", image: "https://images.unsplash.com/photo-1595658658481-d53d3f999875?auto=format&fit=crop&w=1600&q=85", places: ["Bhayandar", "Mira Road", "Dahisar", "Borivali", "Kandivali", "Malad", "Goregaon", "Andheri"] },
+  { name: "Thane", note: "Established communities & new spaces", query: "Thane", image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=85", places: ["Thane West", "Thane East", "Majiwada", "Ghodbunder Road", "Kolshet"] },
+  { name: "Navi Mumbai", note: "Planned neighbourhoods & opportunity", query: "Navi Mumbai", image: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1600&q=85", places: ["Vashi", "Nerul", "Seawoods", "Belapur", "Kharghar", "Panvel"] },
+  { name: "South Mumbai", note: "Heritage addresses & city living", query: "South Mumbai", image: "https://images.unsplash.com/photo-1567157577867-05ccb1388e66?auto=format&fit=crop&w=1600&q=85", places: ["Colaba", "Fort", "Churchgate", "Marine Lines", "Malabar Hill", "Worli"] },
 ];
 
 const propertyPaths = [
@@ -58,6 +58,7 @@ export default function HomePage() {
   const [propertyType, setPropertyType] = useState("any");
   const [featured, setFeatured] = useState<Listing[]>([]);
   const [listingsLoading, setListingsLoading] = useState(true);
+  const [selectedRegion, setSelectedRegion] = useState(0);
 
   useEffect(() => {
     let active = true;
@@ -208,20 +209,30 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:px-10 lg:py-16">
-        <div className="mb-7 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-          <div><p className="mb-2 text-[10px] font-bold uppercase tracking-[.22em] text-[#ed634b]">Explore the metropolitan region</p><h2 className="text-3xl font-semibold leading-[1.04] tracking-[-.055em] sm:text-4xl">Different neighbourhoods. One connected city.</h2></div>
-          <p className="max-w-sm text-sm leading-6 text-[#69716f]">Explore the character of Mumbai and its wider metropolitan region, then search by the place that feels right.</p>
-        </div>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
-          {regions.map((region, index) => (
-            <Link key={region.name} href={`/search?location=${encodeURIComponent(region.query)}`} className={`group relative min-h-[230px] overflow-hidden rounded-2xl bg-[#202a30] ${region.size}`}>
-              <img src={region.image} alt={region.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#101820]/90 via-[#101820]/20 to-[#101820]/5 transition group-hover:from-[#101820]/95" />
-              <span className="absolute left-4 top-4 rounded-full border border-white/35 bg-black/15 px-3 py-1.5 text-[10px] font-bold tracking-widest text-white backdrop-blur">0{index + 1}</span>
-              <div className="absolute inset-x-4 bottom-4 text-white"><h3 className="text-xl font-bold tracking-tight">{region.name}</h3><p className="mt-1 text-xs leading-5 text-white/75">{region.note}</p><span className="mt-3 inline-flex items-center gap-2 text-xs font-bold text-white">Explore area <Arrow /></span></div>
-            </Link>
-          ))}
+      <section className="border-y border-[#e8e3da] bg-[#ebe8e1] py-12 lg:py-14">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <div className="mb-7 flex flex-col justify-between gap-3 lg:flex-row lg:items-end">
+            <div><p className="mb-2 text-[10px] font-bold uppercase tracking-[.22em] text-[#ed634b]">Explore the metropolitan region</p><h2 className="text-3xl font-semibold leading-[1.04] tracking-[-.055em] sm:text-4xl">Where would you like to live?</h2></div>
+            <p className="max-w-md text-sm leading-6 text-[#69716f]">Choose an area to discover its neighbourhoods and jump straight into property results.</p>
+          </div>
+          <div className="grid gap-3 lg:grid-cols-[280px_1fr]">
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-1">
+              {regions.map((region, index) => <button key={region.name} type="button" onClick={() => setSelectedRegion(index)} aria-pressed={selectedRegion === index} className={`group flex min-h-[66px] items-center justify-between rounded-xl border px-4 py-3 text-left transition ${selectedRegion === index ? "border-[#1d382d] bg-[#1d382d] text-white shadow-lg" : "border-[#d9d3c9] bg-[#f8f6f1] text-[#263138] hover:border-[#a9b7ad] hover:bg-white"}`}><span><span className="block text-sm font-bold">{region.name}</span><span className={`mt-1 block text-[10px] ${selectedRegion === index ? "text-white/65" : "text-[#858b87]"}`}>{region.places.length} areas to explore</span></span><span className={`text-lg transition group-hover:translate-x-1 ${selectedRegion === index ? "text-[#ff8a73]" : "text-[#ed634b]"}`}>→</span></button>)}
+            </div>
+            <div className="grid overflow-hidden rounded-2xl border border-[#ded8ce] bg-[#fffefa] shadow-sm md:grid-cols-[.9fr_1.1fr]">
+              <div className="relative min-h-[230px] overflow-hidden bg-[#202a30] md:min-h-[330px]">
+                <img key={regions[selectedRegion].name} src={regions[selectedRegion].image} alt={regions[selectedRegion].name} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#101820]/90 via-[#101820]/20 to-transparent" />
+                <div className="absolute inset-x-5 bottom-5 text-white"><span className="rounded-full border border-white/35 bg-black/20 px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest backdrop-blur">Region 0{selectedRegion + 1}</span><h3 className="mt-4 text-2xl font-bold tracking-tight sm:text-3xl">{regions[selectedRegion].name}</h3><p className="mt-1 max-w-sm text-sm text-white/80">{regions[selectedRegion].note}</p><Link href={`/search?location=${encodeURIComponent(regions[selectedRegion].query)}`} className="mt-4 inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2.5 text-xs font-bold text-[#172027] transition hover:bg-[#ff765d] hover:text-white">Explore this region <Arrow /></Link></div>
+              </div>
+              <div className="flex flex-col justify-between p-5 sm:p-7">
+                <div><div className="flex items-center justify-between gap-3"><div><p className="text-[10px] font-bold uppercase tracking-[.18em] text-[#ed634b]">Popular neighbourhoods</p><h3 className="mt-1 text-xl font-bold tracking-tight text-[#202a30]">Explore by locality</h3></div><span className="rounded-full bg-[#f5eee7] px-3 py-1.5 text-[10px] font-bold text-[#a34e3d]">{regions[selectedRegion].places.length} locations</span></div>
+                  <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3">{regions[selectedRegion].places.map((place) => <Link key={place} href={`/search?location=${encodeURIComponent(place)}`} className="group flex items-center justify-between gap-2 rounded-lg border border-[#e9e5de] bg-[#faf9f6] px-3 py-3 text-xs font-semibold text-[#48524f] transition hover:border-[#edb0a4] hover:bg-[#fff1ed] hover:text-[#c6533e]"><span>{place}</span><span className="text-[#ed634b] opacity-0 transition group-hover:translate-x-0.5 group-hover:opacity-100">↗</span></Link>)}</div>
+                </div>
+                <p className="mt-6 border-t border-[#eeeae3] pt-4 text-xs leading-5 text-[#858b87]">Select a locality to search properties in that area. Results depend on currently published GoDeels listings.</p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
