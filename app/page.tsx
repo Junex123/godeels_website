@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { fetchListings } from "@/lib/supabase-listings";
 import { normalizeListing } from "@/lib/normalizeListing";
 import type { Listing } from "@/types/listing";
@@ -52,6 +52,7 @@ function formatPrice(price: number) {
 
 export default function HomePage() {
   const router = useRouter();
+  const reduceMotion = useReducedMotion();
   const [mode, setMode] = useState<SearchMode>("Buy");
   const [location, setLocation] = useState("");
   const [budget, setBudget] = useState("Any budget");
@@ -59,6 +60,11 @@ export default function HomePage() {
   const [featured, setFeatured] = useState<Listing[]>([]);
   const [listingsLoading, setListingsLoading] = useState(true);
   const [selectedRegion, setSelectedRegion] = useState(0);
+  const [featuredFilter, setFeaturedFilter] = useState<"all" | "verified">("all");
+  const [homePrice, setHomePrice] = useState(4500000);
+  const [downPayment, setDownPayment] = useState(20);
+  const [interestRate, setInterestRate] = useState(8.5);
+  const [loanYears, setLoanYears] = useState(20);
 
   useEffect(() => {
     let active = true;
@@ -75,6 +81,12 @@ export default function HomePage() {
     loadFeatured();
     return () => { active = false; };
   }, []);
+
+  const loanPrincipal = homePrice * (1 - downPayment / 100);
+  const monthlyRate = interestRate / 1200;
+  const totalMonths = loanYears * 12;
+  const estimatedEmi = monthlyRate === 0 ? loanPrincipal / totalMonths : loanPrincipal * monthlyRate * Math.pow(1 + monthlyRate, totalMonths) / (Math.pow(1 + monthlyRate, totalMonths) - 1);
+  const visibleFeatured = featuredFilter === "verified" ? featured.filter((listing) => listing.verified) : featured;
 
   function handleSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -157,14 +169,18 @@ export default function HomePage() {
                 <button key={place} type="button" onClick={() => setLocation(place)} className={`border-b pb-0.5 transition ${location === place ? "border-[#ff765d] text-[#ff907d]" : "border-white/30 hover:border-[#ff765d] hover:text-white"}`}>{place}</button>
               ))}
             </div>
+            <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-[11px] text-white/70">
+              <span className="font-bold uppercase tracking-[.13em] text-white/90">Near a station</span>
+              {["Bhayandar", "Mira Road", "Vasai Road", "Naigaon", "Nalasopara", "Virar"].map((station) => <button key={station} type="button" onClick={() => setLocation(station)} className={`rounded-full border px-2.5 py-1 transition ${location === station ? "border-[#ff907d] bg-[#ed634b]/20 text-white" : "border-white/20 hover:border-[#ff907d] hover:text-white"}`}>{station}</button>)}
+            </div>
           </motion.div>
         </div>
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-8 gap-y-3 border-t border-white/20 px-5 py-5 text-[10px] font-bold uppercase tracking-[.16em] text-white/55 sm:px-8 lg:px-10">
           <span className="text-white/90">One marketplace</span><span>Homes</span><span>New developments</span><span>Commercial spaces</span><span>Property discovery</span>
         </div>
-      </section>
+      </motion.section>
 
-      <section className="border-b border-[#e7e3dc] bg-[#fffefa]">
+      <motion.section className="border-b border-[#e7e3dc] bg-[#fffefa]" initial={reduceMotion ? false : { opacity: 0, y: 22 }} whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.55, ease: "easeOut" }}>
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-px px-5 sm:grid-cols-4 sm:px-8 lg:px-10">
           {[
             ["01", "Discover", "Search across the city"],
@@ -178,9 +194,9 @@ export default function HomePage() {
             </div>
           ))}
         </div>
-      </section>
+      </motion.section>
 
-      <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:px-10 lg:py-16">
+      <motion.section className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:px-10 lg:py-16" initial={reduceMotion ? false : { opacity: 0, y: 22 }} whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.55, ease: "easeOut" }}>
         <div className="mb-7 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
           <div><p className="mb-2 text-[10px] font-bold uppercase tracking-[.22em] text-[#ed634b]">Browse by property</p><h2 className="text-3xl font-semibold leading-[1.04] tracking-[-.055em] sm:text-4xl">Start with the space you need.</h2></div>
           <Link href="/search" className="inline-flex items-center gap-2 text-sm font-bold text-[#222d34] transition hover:gap-3">Explore all properties <Arrow /></Link>
@@ -196,9 +212,9 @@ export default function HomePage() {
             </Link>
           ))}
         </div>
-      </section>
+      </motion.section>
 
-      <section className="border-y border-[#e8e3da] bg-[#ebe8e1] py-14 lg:py-16">
+      <motion.section className="border-y border-[#e8e3da] bg-[#ebe8e1] py-14 lg:py-16" initial={reduceMotion ? false : { opacity: 0, y: 22 }} whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.55, ease: "easeOut" }}>
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="mb-7 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div><p className="mb-2 text-[10px] font-bold uppercase tracking-[.22em] text-[#ed634b]">Search by budget</p><h2 className="text-3xl font-semibold leading-[1.04] tracking-[-.055em] sm:text-4xl">A clearer way to narrow it down.</h2></div>
@@ -208,9 +224,9 @@ export default function HomePage() {
             {budgets.map((item) => <button key={item.value} type="button" onClick={() => searchFor({ budget: item.value })} className="rounded-full border border-[#d8d1c6] bg-[#fffefa] px-4 py-2.5 text-sm font-semibold text-[#303a3e] transition hover:border-[#ed634b] hover:bg-[#ed634b] hover:text-white focus:outline-none focus:ring-2 focus:ring-[#ed634b]">{item.label} <span className="ml-1 text-[#ed634b] group-hover:text-white">↗</span></button>)}
           </div>
         </div>
-      </section>
+      </motion.section>
 
-      <section className="border-b border-[#e8e3da] bg-[#fffefa] py-9">
+      <motion.section className="border-b border-[#e8e3da] bg-[#fffefa] py-9" initial={reduceMotion ? false : { opacity: 0, y: 22 }} whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.55, ease: "easeOut" }}>
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:px-10">
           <div><p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#ed634b]">Shortlist by size</p><h2 className="mt-1 text-xl font-semibold tracking-[-.04em] text-[#202a30]">How much space do you need?</h2></div>
           <div className="flex flex-wrap gap-2">
@@ -218,9 +234,9 @@ export default function HomePage() {
             <button type="button" onClick={() => searchFor({})} className="rounded-xl border border-[#e4ded4] px-4 py-3 text-xs font-bold text-[#dc5c45] transition hover:border-[#ed634b] hover:bg-[#fff1ed]">All homes <Arrow /></button>
           </div>
         </div>
-      </section>
+      </motion.section>
 
-      <section className="border-y border-[#e8e3da] bg-[#ebe8e1] py-12 lg:py-14">
+      <motion.section className="border-y border-[#e8e3da] bg-[#ebe8e1] py-12 lg:py-14" initial={reduceMotion ? false : { opacity: 0, y: 22 }} whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.55, ease: "easeOut" }}>
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="mb-7 flex flex-col justify-between gap-3 lg:flex-row lg:items-end">
             <div><p className="mb-2 text-[10px] font-bold uppercase tracking-[.22em] text-[#ed634b]">Explore the metropolitan region</p><h2 className="text-3xl font-semibold leading-[1.04] tracking-[-.055em] sm:text-4xl">Where would you like to live?</h2></div>
@@ -245,19 +261,25 @@ export default function HomePage() {
             </div>
           </div>
         </div>
-      </section>
+      </motion.section>
 
-      <section className="bg-[#fffefa] py-14 lg:py-16">
+      <motion.section className="bg-[#fffefa] py-14 lg:py-16" initial={reduceMotion ? false : { opacity: 0, y: 22 }} whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.55, ease: "easeOut" }}>
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="mb-7 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div><p className="mb-2 text-[10px] font-bold uppercase tracking-[.22em] text-[#ed634b]">Live from GoDeels</p><h2 className="text-3xl font-semibold tracking-[-.055em] sm:text-4xl">Properties worth a closer look.</h2><p className="mt-2 text-sm text-[#737b79]">A selection of properties currently available in the GoDeels database.</p></div>
             <Link href="/search" className="inline-flex items-center gap-2 text-sm font-bold text-[#222d34] transition hover:gap-3">View all listings <Arrow /></Link>
           </div>
+          {!listingsLoading && featured.some((listing) => listing.verified) && (
+            <div className="mb-4 flex flex-wrap items-center gap-2">
+              <button type="button" onClick={() => setFeaturedFilter("all")} aria-pressed={featuredFilter === "all"} className={`rounded-full px-4 py-2 text-xs font-bold transition ${featuredFilter === "all" ? "bg-[#1d382d] text-white" : "border border-[#ded8ce] bg-white text-[#66706b] hover:border-[#a9b7ad]"}`}>Latest listings</button>
+              <button type="button" onClick={() => setFeaturedFilter("verified")} aria-pressed={featuredFilter === "verified"} className={`rounded-full px-4 py-2 text-xs font-bold transition ${featuredFilter === "verified" ? "bg-[#1d382d] text-white" : "border border-[#ded8ce] bg-white text-[#66706b] hover:border-[#a9b7ad]"}`}>Verified only</button>
+            </div>
+          )}
           {listingsLoading ? (
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{[1, 2, 3].map((item) => <div key={item} className="h-[310px] animate-pulse rounded-2xl bg-[#e9e6df]" />)}</div>
-          ) : featured.length > 0 ? (
+          ) : visibleFeatured.length > 0 ? (
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {featured.map((listing) => (
+              {visibleFeatured.map((listing) => (
                 <Link key={listing.id} href={`/listing/${listing.id}`} className="group overflow-hidden rounded-2xl border border-[#e7e3dc] bg-white transition duration-300 hover:-translate-y-1 hover:border-[#edb0a4] hover:shadow-[0_22px_55px_-35px_rgba(24,30,34,.35)]">
                   <div className="relative aspect-[16/10] overflow-hidden bg-[#e9e6df]">
                     {listing.image ? <img src={listing.image} alt={listing.title} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" /> : <div className="flex h-full items-center justify-center text-sm text-[#858b87]">Image coming soon</div>}
@@ -279,25 +301,48 @@ export default function HomePage() {
             </div>
           )}
         </div>
-      </section>
+      </motion.section>
 
-      <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:px-10 lg:py-16">
+      <motion.section className="border-y border-[#e8e3da] bg-[#f0eee8] py-11 lg:py-13" initial={reduceMotion ? false : { opacity: 0, y: 22 }} whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.55, ease: "easeOut" }}>
+        <div className="mx-auto grid max-w-7xl gap-6 px-5 sm:px-8 lg:grid-cols-[.8fr_1.2fr] lg:items-center lg:px-10">
+          <div>
+            <p className="mb-2 text-[10px] font-bold uppercase tracking-[.2em] text-[#ed634b]">Plan the numbers first</p>
+            <h2 className="text-2xl font-semibold leading-tight tracking-[-.05em] text-[#202a30] sm:text-3xl">Know what the home may cost each month.</h2>
+            <p className="mt-3 max-w-md text-sm leading-6 text-[#737b79]">Adjust the price, down payment and loan terms to get a quick EMI estimate before shortlisting properties.</p>
+            <p className="mt-4 text-xs text-[#858b87]">A planning estimate, not a loan offer or eligibility check.</p>
+          </div>
+          <div className="rounded-2xl border border-[#e1dcd2] bg-[#fffefa] p-4 shadow-[0_16px_45px_-36px_rgba(24,30,34,.3)] sm:p-5">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <label className="block"><span className="mb-2 flex justify-between text-xs font-semibold text-[#59635e]"><span>Property price</span><strong>₹{(homePrice/100000).toFixed(0)} lakh</strong></span><input type="range" min="1500000" max="15000000" step="100000" value={homePrice} onChange={(event) => setHomePrice(Number(event.target.value))} className="w-full accent-[#ed634b]"/></label>
+              <label className="block"><span className="mb-2 flex justify-between text-xs font-semibold text-[#59635e]"><span>Down payment</span><strong>{downPayment}%</strong></span><input type="range" min="10" max="50" step="5" value={downPayment} onChange={(event) => setDownPayment(Number(event.target.value))} className="w-full accent-[#ed634b]"/></label>
+              <label className="block"><span className="mb-2 flex justify-between text-xs font-semibold text-[#59635e]"><span>Interest rate</span><strong>{interestRate.toFixed(1)}%</strong></span><input type="range" min="6" max="14" step=".1" value={interestRate} onChange={(event) => setInterestRate(Number(event.target.value))} className="w-full accent-[#ed634b]"/></label>
+              <label className="block"><span className="mb-2 flex justify-between text-xs font-semibold text-[#59635e]"><span>Loan tenure</span><strong>{loanYears} years</strong></span><input type="range" min="5" max="30" step="1" value={loanYears} onChange={(event) => setLoanYears(Number(event.target.value))} className="w-full accent-[#ed634b]"/></label>
+            </div>
+            <div className="mt-5 flex flex-col justify-between gap-3 rounded-xl bg-[#1d382d] px-4 py-4 text-white sm:flex-row sm:items-center">
+              <div><p className="text-[10px] font-bold uppercase tracking-[.16em] text-white/65">Estimated monthly EMI</p><p className="mt-1 text-2xl font-bold tracking-tight">₹{Math.round(estimatedEmi).toLocaleString("en-IN")}</p></div>
+              <div className="text-xs text-white/70 sm:text-right"><p>Loan amount</p><p className="font-semibold text-white">₹{Math.round(loanPrincipal).toLocaleString("en-IN")}</p><p className="mt-1">Down payment ₹{Math.round(homePrice-loanPrincipal).toLocaleString("en-IN")}</p></div>
+            </div>
+          </div>
+        </div>
+      </motion.section>
+
+      <motion.section className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:px-10 lg:py-16" initial={reduceMotion ? false : { opacity: 0, y: 22 }} whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.55, ease: "easeOut" }}>
         <div className="mb-7 flex flex-col justify-between gap-3 sm:flex-row sm:items-end"><div><p className="mb-2 text-[10px] font-bold uppercase tracking-[.22em] text-[#ed634b]">Your property toolkit</p><h2 className="text-3xl font-semibold tracking-[-.055em] sm:text-4xl">Make the next decision with clarity.</h2></div><Link href="/search" className="text-sm font-bold text-[#ed634b] hover:underline">Explore the marketplace ↗</Link></div>
         <div className="grid gap-3 lg:grid-cols-3">
           {tools.map((tool, index) => <Link key={tool.title} href={tool.href} className="group flex gap-4 rounded-2xl border border-[#e9e5de] bg-[#fffefa] p-5 transition hover:-translate-y-1 hover:border-[#edb0a4] hover:shadow-lg"><span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#f9e8e3] text-2xl text-[#dc5c45]">{tool.icon}</span><span className="min-w-0"><span className="block text-base font-bold">{tool.title}</span><span className="mt-1 block text-xs leading-5 text-[#737b79]">{tool.description}</span><span className="mt-3 inline-flex items-center gap-2 text-xs font-bold text-[#dc5c45]">{tool.link} <Arrow /></span></span><span className="ml-auto text-[10px] font-bold text-[#b5b5af]">0{index + 1}</span></Link>)}
         </div>
-      </section>
+      </motion.section>
 
-      <section className="border-y border-[#e8e3da] bg-[#ebe8e1] py-14 lg:py-16">
+      <motion.section className="border-y border-[#e8e3da] bg-[#ebe8e1] py-14 lg:py-16" initial={reduceMotion ? false : { opacity: 0, y: 22 }} whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.55, ease: "easeOut" }}>
         <div className="mx-auto grid max-w-7xl gap-8 px-5 sm:px-8 lg:grid-cols-[1.05fr_.95fr] lg:items-center lg:px-10">
           <div><p className="mb-2 text-[10px] font-bold uppercase tracking-[.22em] text-[#ed634b]">For owners, agents & developers</p><h2 className="max-w-xl text-3xl font-semibold leading-[1.04] tracking-[-.055em] sm:text-4xl">Put your property in the picture.</h2><p className="mt-3 max-w-xl text-sm leading-6 text-[#737b79]">Create a listing, add property photos and keep incoming enquiries organised from your GoDeels account.</p><div className="mt-5 flex flex-wrap gap-2"><Link href="/post-listing" className="rounded-xl bg-[#ed634b] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#d94f39]">Post a property <Arrow /></Link><Link href="/my-listings" className="rounded-xl border border-[#d9d4cb] bg-white px-5 py-3 text-sm font-bold text-[#263138] transition hover:border-[#edb0a4]">Manage listings <Arrow /></Link></div></div>
           <div className="grid gap-3 sm:grid-cols-3">
             {[["01","Create","Add details, location and photos."],["02","Connect","Receive enquiries from interested people."],["03","Manage","Keep listings and conversations together."]].map(([n,title,detail]) => <div key={n} className="rounded-xl border border-[#ddd7cc] bg-[#f8f6f1] p-4"><span className="text-xs font-bold text-[#ed634b]">{n}</span><h3 className="mt-4 text-sm font-bold">{title}</h3><p className="mt-1 text-xs leading-5 text-[#7b827f]">{detail}</p></div>)}
           </div>
         </div>
-      </section>
+      </motion.section>
 
-      <section className="border-t border-[#e7e3dc] bg-[#fffefa]">
+      <motion.section className="border-t border-[#e7e3dc] bg-[#fffefa]" initial={reduceMotion ? false : { opacity: 0, y: 22 }} whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.55, ease: "easeOut" }}>
         <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:px-10 lg:py-12">
           <div className="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div><p className="mb-2 text-[10px] font-bold uppercase tracking-[.22em] text-[#ed634b]">Explore by location</p><h2 className="text-2xl font-semibold tracking-[-.05em] text-[#172027] sm:text-3xl">Find a home along the Western Line.</h2><p className="mt-2 max-w-2xl text-sm leading-6 text-[#737b79]">Browse property around the railway stations and neighbourhoods across the Vasai–Virar and Mumbai suburban belt.</p></div>
@@ -311,7 +356,7 @@ export default function HomePage() {
           </div>
           <div className="mt-5 flex flex-wrap items-center gap-2 text-[11px] text-[#858b87]"><span className="mr-1 font-bold uppercase tracking-[.12em] text-[#5e6865]">Quick routes</span>{["Vasai Road to Virar","Naigaon to Nalasopara","Mira Road to Vasai"].map((route) => <span key={route} className="rounded-full border border-[#e5e0d7] px-3 py-1.5">{route}</span>)}</div>
         </div>
-      </section>
+      </motion.section>
       <footer className="bg-[#101820] text-white">
         <div className="mx-auto grid max-w-7xl gap-9 px-5 py-12 sm:grid-cols-2 sm:px-8 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1fr] lg:px-10 lg:py-14">
           <div><Link href="/" className="text-2xl font-black tracking-[-.06em]">GoDeels<span className="text-[#ed634b]">.</span></Link><p className="mt-3 max-w-xs text-sm leading-6 text-white/55">Discover homes, compare neighbourhoods and connect with property owners across the Mumbai Metropolitan Region.</p><p className="mt-4 text-[10px] font-bold uppercase tracking-[.18em] text-[#ff765d]">Local insight. Better moves.</p><Link href="/post-listing" className="mt-5 inline-flex rounded-lg bg-[#ed634b] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#d94f39]">List your property <Arrow /></Link></div>
