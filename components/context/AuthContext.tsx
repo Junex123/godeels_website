@@ -6,6 +6,7 @@ import { supabase } from "@/lib/supabase";
 type User = {
   name: string;
   email: string;
+  role: "user" | "agent" | "admin";
 };
 
 type AuthContextType = {
@@ -15,6 +16,10 @@ type AuthContextType = {
   logout: () => Promise<void>;
   isLoggedIn: boolean;
 };
+
+function getTrustedRole(value: unknown): User["role"] {
+  return value === "admin" || value === "agent" ? value : "user";
+}
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
@@ -32,6 +37,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             data.user.email?.split("@")[0] ||
             "User",
           email: data.user.email || "",
+          // Staff roles must be provisioned by trusted Supabase Auth app metadata.
+          // Public user-editable metadata is deliberately not trusted for permissions.
+          role: getTrustedRole(data.user.app_metadata?.role),
         });
       }
     }
@@ -48,6 +56,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             session.user.email?.split("@")[0] ||
             "User",
           email: session.user.email || "",
+          role: getTrustedRole(session.user.app_metadata?.role),
         });
       } else {
         setUser(null);
