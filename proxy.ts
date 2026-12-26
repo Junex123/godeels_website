@@ -11,5 +11,6 @@ export const config = {
     "/edit-listing/:path*",
     "/my-listings/:path*",
     "/inquiries/:path*",
+    "/profile/:path*",
   ],
 };
