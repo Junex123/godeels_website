@@ -10,13 +10,12 @@ export default function ProfilePage() {
   const router = useRouter();
   const { user, isLoggedIn, logout } = useAuth();
   const [saving, setSaving] = useState(false);
-  const [name, setName] = useState("");
+  const [name, setName] = useState(() => user?.name ?? "");
   const [message, setMessage] = useState("");
 
   useEffect(() => {
     if (!isLoggedIn) router.replace("/signin?redirect=%2Fprofile");
-    else setName(user?.name ?? "");
-  }, [isLoggedIn, router, user?.name]);
+  }, [isLoggedIn, router]);
 
   async function saveProfile() {
     setSaving(true);
