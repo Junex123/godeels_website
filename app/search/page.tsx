@@ -51,6 +51,7 @@ export default function SearchPage() {
   const [bathroomFilter, setBathroomFilter] = useState("any");
   const [minArea, setMinArea] = useState("any");
   const [verifiedOnly, setVerifiedOnly] = useState(false);
+  const [underpricedOnly, setUnderpricedOnly] = useState(false);
   const [sortOption, setSortOption] = useState("newest");
   const [viewMode, setViewMode] = useState<ViewMode>("grid");
   const [pageNumber, setPageNumber] = useState(1);
@@ -132,6 +133,7 @@ export default function SearchPage() {
     }
     if (minArea !== "any") results = results.filter((listing) => listing.sqft >= Number(minArea));
     if (verifiedOnly) results = results.filter((listing) => listing.verified);
+    if (underpricedOnly) results = results.filter((listing) => listing.priceInsight === "underpriced");
 
     if (sortOption === "price-low") results.sort((a, b) => a.price - b.price);
     else if (sortOption === "price-high") results.sort((a, b) => b.price - a.price);
@@ -142,7 +144,7 @@ export default function SearchPage() {
     }
 
     return results;
-  }, [databaseListings, searchTerm, locality, budgetFilter, propertyType, bedroomFilter, bathroomFilter, minArea, verifiedOnly, sortOption]);
+  }, [databaseListings, searchTerm, locality, budgetFilter, propertyType, bedroomFilter, bathroomFilter, minArea, verifiedOnly, underpricedOnly, sortOption]);
 
   useEffect(() => setPageNumber(1), [searchTerm, locality, budgetFilter, propertyType, bedroomFilter, bathroomFilter, minArea, verifiedOnly, sortOption]);
 
@@ -155,6 +157,7 @@ export default function SearchPage() {
     bathroomFilter !== "any" ? { label: `${bathroomFilter} bathrooms`, clear: () => setBathroomFilter("any") } : null,
     minArea !== "any" ? { label: `${Number(minArea).toLocaleString("en-IN")}+ sq.ft.`, clear: () => setMinArea("any") } : null,
     verifiedOnly ? { label: "Verified only", clear: () => setVerifiedOnly(false) } : null,
+    underpricedOnly ? { label: "Below-market signal", clear: () => setUnderpricedOnly(false) } : null,
   ].filter((item): item is { label: string; clear: () => void } => Boolean(item));
 
   const pageCount = Math.max(1, Math.ceil(filteredListings.length / pageSize));
@@ -169,6 +172,7 @@ export default function SearchPage() {
     setBathroomFilter("any");
     setMinArea("any");
     setVerifiedOnly(false);
+    setUnderpricedOnly(false);
   }
 
   return (
@@ -300,6 +304,8 @@ export default function SearchPage() {
               <div className="py-5">
                 <SectionHeading>Listing status</SectionHeading>
                 <label className="flex cursor-pointer items-center gap-2.5 text-xs text-[#667166]"><input type="checkbox" checked={verifiedOnly} onChange={(event) => setVerifiedOnly(event.target.checked)} className="h-3.5 w-3.5 accent-[#304b37]" />Verified listings only</label>
+                <label className="mt-3 flex cursor-pointer items-center gap-2.5 text-xs text-[#667166]"><input type="checkbox" checked={underpricedOnly} onChange={(event) => setUnderpricedOnly(event.target.checked)} className="h-3.5 w-3.5 accent-[#304b37]" />Show below-market signals</label>
+                <p className="mt-2 text-[10px] leading-4 text-[#999c92]">Based on the listing’s stored price insight, not an independent valuation.</p>
               </div>
             </div>
             <div className="border-t border-[#eee9df] bg-[#faf8f2] px-5 py-4">
