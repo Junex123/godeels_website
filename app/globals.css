@@ -236,3 +236,32 @@ textarea:focus {
   border-color: rgba(34, 211, 238, 0.5);
   box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.15);
 }
+
+
+/* Buyer intelligence pages */
+.intelligence-shell{min-height:100vh;background:#f6f4ee;color:#26342b;padding:40px 16px}
+.intelligence-container{max-width:1152px;margin:0 auto}
+.intelligence-back{font-size:12px;font-weight:600;color:#826a43}
+.intelligence-eyebrow{margin-top:22px;font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#8b7047}
+.intelligence-title{font-family:var(--font-space-grotesk),Georgia,serif;font-size:clamp(32px,5vw,50px);font-weight:650;letter-spacing:-.04em;color:#26382d;margin-top:8px}
+.intelligence-intro{max-width:720px;margin-top:12px;font-size:14px;line-height:1.8;color:#73796f}
+.intelligence-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;margin-top:32px}
+.intelligence-panel{background:#fff;border:1px solid #e5dfd2;padding:24px}
+.intelligence-panel.warm{background:#fffdf8}
+.intelligence-panel-title{font-family:Georgia,serif;font-size:21px;font-weight:600;color:#26382d}
+.intelligence-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.intelligence-field{display:block;font-size:12px;font-weight:650;color:#687267}
+.intelligence-field input{display:block;width:100%;margin-top:8px;padding:12px;border:1px solid #e4dfd4;background:#fffefa;color:#26342b;outline:none;font-size:14px;font-weight:400}
+.intelligence-field input:focus{border-color:#a99570}
+.intelligence-helper{display:block;margin-top:5px;color:#999c92;font-size:10px;line-height:1.5;font-weight:400}
+.intelligence-kicker{font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#8b7047}
+.intelligence-primary-label{margin-top:18px;font-size:12px;color:#858a80}
+.intelligence-primary-value{margin-top:4px;font-family:Georgia,serif;font-size:38px;font-weight:650;letter-spacing:-.04em;color:#254633}
+.intelligence-result-list{margin-top:24px;border-top:1px solid #e8e3d8;padding-top:18px;display:grid;gap:16px}
+.intelligence-result-row{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;font-size:13px}
+.intelligence-result-row span{color:#858a80}
+.intelligence-result-row b{color:#26342b;text-align:right}
+.intelligence-note{margin-top:22px;font-size:10px;line-height:1.8;color:#92958b}
+.intelligence-cta{display:inline-flex;margin-top:22px;background:#304b37;color:white;padding:12px 16px;font-size:12px;font-weight:650}
+.intelligence-disclaimer{margin-top:18px;border-left:2px solid #b9a987;padding-left:12px;font-size:10px;line-height:1.8;color:#92958b}
+@media(max-width:760px){.intelligence-grid{grid-template-columns:1fr}.intelligence-fields{grid-template-columns:1fr}.intelligence-panel{padding:19px}.intelligence-primary-value{font-size:32px}}
