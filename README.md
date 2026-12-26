@@ -8,8 +8,13 @@ It started as a straightforward Next.js + Supabase rental marketplace and has si
 
 ## Features
 
+**Buyer intelligence**
+- Affordability calculator with EMI, upfront cash and illustrative rental-yield estimates
+- Locality asking-price comparison against a benchmark supplied by the user (not a verified market feed)
+- Below-market listing signal filter when listing price insight metadata is available
+
 **Search & discovery**
-- Filter listings by budget, bedrooms, bathrooms, verification status, and price signal
+- Filter listings by budget, bedrooms, bathrooms, verification status, and stored price insight
 - AI match scoring — every listing gets a live score against your filters, with the reasons behind it
 - Save listings and compare up to 3 side by side
 - Interactive Mapbox map + nearby amenities (restaurants, gyms, transit, groceries, and 14 other categories) via the Google Places API
