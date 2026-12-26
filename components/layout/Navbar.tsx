@@ -103,17 +103,29 @@ export default function Navbar() {
           <LanguageToggle />
 
           {isLoggedIn ? (
-            <>
-              <span className="text-[#7b827f]">
-                {t("nav.greeting", { name: user?.name ?? "" })}
-              </span>
-              <button
-                onClick={handleLogout}
-                className="rounded-full border border-[#e5e0d7] bg-white px-4 py-2 text-[#505b5d] transition hover:border-[#edb0a4] hover:text-[#d6533d]"
-              >
-                {t("nav.logout")}
+            <div className="relative group">
+              <button type="button" aria-haspopup="true" className="rounded-full border border-[#e5e0d7] bg-white px-4 py-2 text-[#505b5d] transition hover:border-[#edb0a4] hover:text-[#d6533d]">
+                {user?.name ?? "Account"} <span aria-hidden="true">⌄</span>
               </button>
-            </>
+              <div className="invisible absolute right-0 top-full z-50 mt-2 w-56 translate-y-1 border border-[#e8e3da] bg-white p-2 opacity-0 shadow-xl transition group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+                <div className="border-b border-[#eee9df] px-3 py-2">
+                  <p className="text-sm font-semibold text-[#29382e]">{user?.name}</p>
+                  <p className="truncate text-[11px] text-[#858a80]">{user?.email}</p>
+                </div>
+                {user?.role === "admin" || user?.role === "agent" ? (
+                  <a href="https://crm.godeels.com" className="mt-1 block rounded-lg bg-[#f4f0e7] px-3 py-2.5 text-sm font-semibold text-[#304b37] hover:bg-[#eae4d7]">
+                    {user.role === "admin" ? "Admin dashboard" : "Agent dashboard"} →
+                  </a>
+                ) : (
+                  <Link href="/profile" className="mt-1 block rounded-lg px-3 py-2.5 text-sm text-[#505b5d] hover:bg-[#f8f5ee]">
+                    My profile
+                  </Link>
+                )}
+                <button onClick={handleLogout} className="mt-1 w-full rounded-lg px-3 py-2.5 text-left text-sm text-[#b94734] hover:bg-[#fdf0ec]">
+                  {t("nav.logout")}
+                </button>
+              </div>
+            </div>
           ) : (
             <>
               <Link
@@ -186,16 +198,16 @@ export default function Navbar() {
 
           <div className="mt-2 border-t border-[#e8e3da] pt-3">
             {isLoggedIn ? (
-              <div className="flex items-center justify-between px-3">
-                <span className="text-slate-400">
-                  {t("nav.greeting", { name: user?.name ?? "" })}
-                </span>
-                <button
-                  onClick={handleLogout}
-                  className="rounded-full border border-[#e5e0d7] bg-white px-4 py-2 text-[#505b5d]"
-                >
-                  {t("nav.logout")}
-                </button>
+              <div className="space-y-2 px-3">
+                <div className="text-xs text-[#858a80]">{user?.name} · {user?.role ?? "user"}</div>
+                {user?.role === "admin" || user?.role === "agent" ? (
+                  <a href="https://crm.godeels.com" className="block rounded-xl bg-[#304b37] px-4 py-3 text-center text-sm font-semibold text-white">
+                    {user.role === "admin" ? "Open admin dashboard" : "Open agent dashboard"} →
+                  </a>
+                ) : (
+                  <Link href="/profile" onClick={() => setMenuOpen(false)} className="block rounded-xl border border-[#e5e0d7] bg-white px-4 py-3 text-center text-sm text-[#505b5d]">My profile</Link>
+                )}
+                <button onClick={handleLogout} className="w-full rounded-xl border border-[#e5e0d7] bg-white px-4 py-3 text-sm text-[#b94734]">{t("nav.logout")}</button>
               </div>
             ) : (
               <div className="flex gap-3 px-3">
