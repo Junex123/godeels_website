@@ -9,9 +9,11 @@ type User = {
   role: "user" | "agent" | "admin";
 };
 
+type SignupType = "customer" | "agent";
+
 type AuthContextType = {
   user: User | null;
-  signUp: (name: string, email: string, password: string) => Promise<boolean>;
+  signUp: (name: string, email: string, password: string, signupType?: SignupType) => Promise<boolean>;
   signIn: (email: string, password: string) => Promise<boolean>;
   logout: () => Promise<void>;
   isLoggedIn: boolean;
@@ -29,32 +31,20 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     async function loadUser() {
       const { data } = await supabase.auth.getUser();
-
       if (data.user) {
         setUser({
-          name:
-            data.user.user_metadata?.name ||
-            data.user.email?.split("@")[0] ||
-            "User",
+          name: data.user.user_metadata?.name || data.user.email?.split("@")[0] || "User",
           email: data.user.email || "",
-          // Staff roles must be provisioned by trusted Supabase Auth app metadata.
-          // Public user-editable metadata is deliberately not trusted for permissions.
           role: getTrustedRole(data.user.app_metadata?.role),
         });
       }
     }
 
     loadUser();
-
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
       if (session?.user) {
         setUser({
-          name:
-            session.user.user_metadata?.name ||
-            session.user.email?.split("@")[0] ||
-            "User",
+          name: session.user.user_metadata?.name || session.user.email?.split("@")[0] || "User",
           email: session.user.email || "",
           role: getTrustedRole(session.user.app_metadata?.role),
         });
@@ -62,28 +52,27 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setUser(null);
       }
     });
-
     return () => subscription.unsubscribe();
   }, []);
 
-  const signUp = async (name: string, email: string, password: string) => {
+  const signUp = async (name: string, email: string, password: string, signupType: SignupType = "customer") => {
     const { error } = await supabase.auth.signUp({
       email,
       password,
       options: {
-        data: { name },
+        // signupType is an application preference only. It never grants staff permissions.
+        data: {
+          name,
+          signup_type: signupType,
+          agent_application_status: signupType === "agent" ? "pending" : null,
+        },
       },
     });
-
     return !error;
   };
 
   const signIn = async (email: string, password: string) => {
-    const { error } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    });
-
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
     return !error;
   };
 
@@ -92,26 +81,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setUser(null);
   };
 
-  const value = useMemo(
-    () => ({
-      user,
-      signUp,
-      signIn,
-      logout,
-      isLoggedIn: Boolean(user),
-    }),
-    [user]
-  );
-
+  const value = useMemo(() => ({ user, signUp, signIn, logout, isLoggedIn: Boolean(user) }), [user]);
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth() {
   const context = useContext(AuthContext);
-
-  if (!context) {
-    throw new Error("useAuth must be used within AuthProvider");
-  }
-
+  if (!context) throw new Error("useAuth must be used within AuthProvider");
   return context;
 }
