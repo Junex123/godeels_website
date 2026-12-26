@@ -9,7 +9,7 @@ import { useLanguage } from "@/components/context/LanguageContext";
 
 export default function SignInPage() {
   const router = useRouter();
-  const { signIn } = useAuth();
+  const { signIn, user } = useAuth();
   const { t } = useLanguage();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -30,6 +30,13 @@ export default function SignInPage() {
         return;
       }
       toast.success(t("toast.signedIn"), { id: "auth-toast" });
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      const { data: { user: signedInUser } } = await (await import("@/lib/supabase")).supabase.auth.getUser();
+      const trustedRole = signedInUser?.app_metadata?.role;
+      if (trustedRole === "admin" || trustedRole === "agent") {
+        window.location.assign(process.env.NEXT_PUBLIC_CRM_URL || "https://crm.godeels.com");
+        return;
+      }
       router.push("/search");
       router.refresh();
     } catch {
