@@ -52,6 +52,8 @@ export default function Navbar() {
     { href: "/search", label: t("nav.search") },
     { href: "/saved", label: t("nav.saved") },
     { href: "/compare", label: t("nav.compare") },
+    { href: "/affordability", label: "Affordability" },
+    { href: "/market-insights", label: "Market insights" },
     { href: "/my-listings", label: t("nav.myListings") },
     { href: "/inquiries", label: t("nav.inquiries") },
     { href: "/post-listing", label: t("nav.postListing") },
