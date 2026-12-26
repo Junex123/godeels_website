@@ -46,6 +46,7 @@ export default function Navbar() {
   const { user, isLoggedIn, logout } = useAuth();
   const { t } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
+  const crmUrl = process.env.NEXT_PUBLIC_CRM_URL || "https://crm.godeels.com";
 
   const LINKS = [
     { href: "/", label: t("nav.home") },
@@ -113,7 +114,7 @@ export default function Navbar() {
                   <p className="truncate text-[11px] text-[#858a80]">{user?.email}</p>
                 </div>
                 {user?.role === "admin" || user?.role === "agent" ? (
-                  <a href="https://crm.godeels.com" className="mt-1 block rounded-lg bg-[#f4f0e7] px-3 py-2.5 text-sm font-semibold text-[#304b37] hover:bg-[#eae4d7]">
+                  <a href={crmUrl} className="mt-1 block rounded-lg bg-[#f4f0e7] px-3 py-2.5 text-sm font-semibold text-[#304b37] hover:bg-[#eae4d7]">
                     {user.role === "admin" ? "Admin dashboard" : "Agent dashboard"} →
                   </a>
                 ) : (
@@ -201,7 +202,7 @@ export default function Navbar() {
               <div className="space-y-2 px-3">
                 <div className="text-xs text-[#858a80]">{user?.name} · {user?.role ?? "user"}</div>
                 {user?.role === "admin" || user?.role === "agent" ? (
-                  <a href="https://crm.godeels.com" className="block rounded-xl bg-[#304b37] px-4 py-3 text-center text-sm font-semibold text-white">
+                  <a href={crmUrl} className="block rounded-xl bg-[#304b37] px-4 py-3 text-center text-sm font-semibold text-white">
                     {user.role === "admin" ? "Open admin dashboard" : "Open agent dashboard"} →
                   </a>
                 ) : (
