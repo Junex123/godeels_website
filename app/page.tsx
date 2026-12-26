@@ -35,6 +35,8 @@ const budgets = [
 ];
 
 const tools = [
+  { title: "Affordability calculator", description: "Estimate monthly EMI, loan amount and upfront cash before you shortlist.", href: "/affordability", icon: "₹", link: "Calculate affordability" },
+  { title: "Market price check", description: "Compare an asking rate with a locality benchmark you trust.", href: "/market-insights", icon: "⌁", link: "Compare a price" },
   { title: "Compare properties", description: "Put shortlisted homes side by side and weigh price, space and features.", href: "/compare", icon: "⇄", link: "Open comparison" },
   { title: "Save your shortlist", description: "Keep promising properties together and return to them at any time.", href: "/saved", icon: "♡", link: "View saved homes" },
   { title: "Manage enquiries", description: "Keep track of property conversations and the next steps in your search.", href: "/inquiries", icon: "✉", link: "View enquiries" },
