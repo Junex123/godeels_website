@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "create:demo-users": "node scripts/create-demo-users.mjs"
+    "create:demo-users": "node --env-file=.env.local scripts/create-demo-users.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.110.0",
